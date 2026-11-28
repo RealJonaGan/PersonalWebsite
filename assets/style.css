@@ -617,3 +617,139 @@ h2 {
     transition: background 0.2s;
   }
 }
+
+/* ==========================================================================
+   12. PRODUCT PAGE (product.html)
+   ========================================================================== */
+
+/* Photo on the left, text on the right (stacks on phones) */
+.product {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 64px;
+  padding: 56px 0 96px;
+  align-items: start;
+}
+
+/* Right column: name, price, description, stock, button */
+.pinfo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pinfo h1 {
+  font-size: 48px;
+}
+.pinfo .price {
+  font-size: 24px;
+  margin: 0;
+}
+.pinfo .vat,
+.pinfo .stock {                      /* small grey lines: "Incl. VAT", "In stock" */
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+.pinfo .desc {                       /* the product description */
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--muted);
+  white-space: pre-line;             /* keeps the line breaks you type in Supabase */
+  margin: 0;
+}
+
+/* Product name on a shop card is a link: underline on hover */
+.card .nm a:hover {
+  text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   13. EXTRA CHECKOUT FIELDS (cart.html)
+   ========================================================================== */
+
+/* Country drop-down looks like the other fields */
+.summary select {
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 10px;
+  background: var(--bg);
+  font: inherit;
+  color: var(--ink);
+}
+
+/* Terms checkbox: box on the left, text on the right */
+.summary label.check {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+.summary label.check input {
+  height: auto;
+  width: 18px;
+  margin-top: 3px;
+}
+
+
+/* ==========================================================================
+   14. ACCOUNT PAGE (account.html)
+   ========================================================================== */
+
+/* Sign in / create account form */
+.authform {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 400px;
+  padding-bottom: 96px;
+}
+.authform label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+.authform input {
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 14px;
+  background: var(--bg);
+  font: inherit;
+  color: var(--ink);
+}
+
+/* One order in the list, with a thin line above it */
+.order {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  max-width: 640px;
+}
+.order p {
+  margin: 6px 0;
+}
+
+
+/* ==========================================================================
+   15. LEGAL PAGES (terms, privacy, returns, shipping, company info)
+   ========================================================================== */
+.legal {
+  max-width: 720px;
+  padding-bottom: 96px;
+  line-height: 1.8;
+  color: var(--muted);
+  font-size: 16px;
+}
+.legal h2 {
+  font-size: 28px;
+  color: var(--ink);
+  margin: 32px 0 8px;
+}
+.legal .todo {                       /* yellow mark = still to be filled in by you */
+  background: #F3E3B8;
+  color: var(--ink);
+  padding: 2px 6px;
+  border-radius: 4px;
+}

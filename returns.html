@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+
+<!-- ==========================================================================
+     RETURNS AND WITHDRAWAL (returns.html)
+     Page order, top to bottom:
+       1. Header with menu
+       2. The text of this page (a TEMPLATE: fill in every yellow field,
+          then have it checked before you go live)
+       3. Footer (loaded from footer.html)
+     The look comes from assets/style.css. The behaviour comes from the
+     scripts at the very bottom of this file.
+     ========================================================================== -->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- makes the page fit phone screens -->
+
+  <!-- Fonts from Google: Cormorant Garamond (headings) and Inter (body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- All colors, sizes and spacing for the site -->
+  <link rel="stylesheet" href="assets/style.css">
+
+  <title>Returns and withdrawal</title> <!-- text shown on the browser tab -->
+</head>
+
+<body>
+
+  <!-- ======================================================================
+       1. HEADER: your name on the left, menu on the right
+       ====================================================================== -->
+  <header class="wrap site-header">
+
+    <!-- Your name. The text is replaced by SITE_NAME from assets/config.js (data-site-name is the marker). -->
+    <a class="brand" href="index.html" data-site-name>[YOUR NAME]</a>
+
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#about">About</a>               <!-- goes to the About section on the welcome page -->
+      <a href="#">Journal</a>                            <!-- TODO: replace # with your Journal page -->
+      <a href="#">Contact</a>                            <!-- TODO: replace # with your Contact page or a mailto: link -->
+      <!-- The "Account" link is added automatically by assets/app.js -->
+
+      <!-- Cart button with a small bag icon and the number of items.
+           The number inside data-cart-count is updated automatically by assets/app.js. -->
+      <a class="cart-link" href="cart.html" aria-label="Cart, 0 items">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B2A27" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 8h14l-1.2 11H6.2L5 8z"/>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+        <span>Cart (<span data-cart-count>0</span>)</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- ======================================================================
+       2. MAIN CONTENT: the text of the page
+          Yellow marks (class="todo") are details only you can fill in.
+          Remove the "todo" class from a mark once you have filled it in.
+       ====================================================================== -->
+  <main class="wrap">
+    <h1 class="page-title">Returns and withdrawal</h1>
+    <div class="legal">
+
+      <h2>14 days to change your mind</h2>
+      <p>You may withdraw from your purchase within 14 days after receiving the item, without giving a reason. Tell us by email to <span class="todo">your email</span> that you withdraw, and send the item back within 14 days after that. The item must be unused and in its original packaging.</p>
+
+      <h2>Costs</h2>
+      <p>The costs of returning are for <span class="todo">you / us (choose one)</span>. We refund the purchase price, and the standard shipping costs, within 14 days after we receive the item back.</p>
+
+      <h2>Exceptions</h2>
+      <p>Items made to your specification or clearly personalised (for example a custom colour or size) cannot be returned.</p>
+
+      <h2>Withdrawal form</h2>
+      <p>Model text: "I hereby give notice that I withdraw from my contract for the following product: [product], ordered on [date], received on [date], name and address [name and address], date [date]."</p>
+
+      <h2>Defective items</h2>
+      <p>Contact us right away. Your legal warranty rights always apply.</p>
+    </div>
+  </main>
+
+
+  <!-- ======================================================================
+       FOOTER: empty spot. assets/app.js loads footer.html into it,
+       so the footer is edited in one place and shared by every page.
+       ====================================================================== -->
+  <div id="site-footer"></div>
+
+
+  <!-- ======================================================================
+       SCRIPTS: keep them in this order, each one depends on the one above
+       ====================================================================== -->
+
+  <!-- 1. Supabase library (talks to your database and handles login) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.4"></script>
+
+  <!-- 2. Your settings: Supabase URL and key, site name, Instagram link -->
+  <script src="assets/config.js"></script>
+
+  <!-- 3. Shop logic: products, cart, checkout, account, shared footer -->
+  <script src="assets/app.js"></script>
+
+  <!-- 4. Cookie consent banner for analytics (accept / decline) -->
+  <script src="assets/consent.js"></script>
+
+  <!-- 5. Start this page: fill in the footer and name -->
+  <script>
+    Shop.renderChrome();
+  </script>
+
+</body>
+</html>
