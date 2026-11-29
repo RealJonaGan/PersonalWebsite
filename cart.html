@@ -79,7 +79,8 @@
 
         <!-- Totals: the amounts are filled in by assets/app.js -->
         <div class="nm"><span>Subtotal (incl. VAT)</span><span id="subtotal"></span></div>
-        <div class="nm"><span>Shipping</span><span style="color:var(--muted)">See <a href="shipping.html" style="text-decoration:underline">shipping</a></span></div> <!-- TODO: show the real shipping cost here -->
+        <!-- Shipping: filled in by assets/app.js from the shipping_rates table. Changes with the chosen country; "Free" above the free-shipping amount. -->
+        <div class="nm"><span>Shipping (<a href="shipping.html" style="text-decoration:underline">rates</a>)</span><span id="shipping" style="color:var(--muted)"></span></div>
         <div class="nm total"><span>Total</span><span id="total"></span></div>
 
         <!-- CHECKOUT FORM: when submitted, assets/app.js sends the order to Supabase.

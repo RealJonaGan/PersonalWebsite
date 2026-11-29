@@ -9,6 +9,7 @@
      6. Product page: one product with its description
      7. Cart page: cart lines, checkout form, sending the order
      8. Account page: sign in, sign up and "my orders"
+     9. Shipping page: shipping rates from the database
    Every page calls the parts it needs at the bottom of its own HTML file,
    for example Shop.initCart(). The list of those parts is at the very end.
    ========================================================================== */
@@ -293,6 +294,28 @@
     const { data: { session } } = await sb.auth.getSession();
     if (session) document.getElementById("email").value = session.user.email || "";
 
+    // Load the shipping rates: one row per country (see supabase/shipping-upgrade.sql)
+    const { data: rateRows } = await sb.from("shipping_rates").select("*").eq("active", true);
+    const rates = Object.fromEntries((rateRows || []).map((r) => [r.country, r]));
+
+    let subtotal = 0; // total of the products in the cart, in cents (shipping not included)
+
+    // Shipping cost for the chosen country. Free when the subtotal reaches the free-shipping amount.
+    // This is only a PREVIEW: the database calculates the real cost when the order is placed.
+    function shippingCents() {
+      const r = rates[document.getElementById("country").value];
+      if (!r) return 0;
+      return subtotal >= r.free_from_cents ? 0 : r.price_cents;
+    }
+
+    // Updates the Subtotal, Shipping and Total lines in the summary
+    function updateTotals() {
+      const ship = shippingCents();
+      document.getElementById("subtotal").textContent = money(subtotal);
+      document.getElementById("shipping").textContent = ship === 0 ? "Free" : money(ship);
+      document.getElementById("total").textContent = money(subtotal + ship);
+    }
+
     // Draws the cart lines and the totals (called again after every change)
     function draw() {
       // Clean up the cart: remove products that no longer exist, and
@@ -316,10 +339,10 @@
       summary.hidden = false;
 
       // One row per product: photo, name, price, stepper, line total
-      let total = 0;
+      subtotal = 0;
       lines.replaceChildren(...entries.map(([id, q]) => {
         const p = byId[id];
-        total += p.price_cents * q;
+        subtotal += p.price_cents * q;
         return h("div", { class: "line" },
           h("div", { class: "ph" }, p.image_url ? h("img", { src: p.image_url, alt: p.name }) : "PHOTO"),
           h("div", { class: "info" },
@@ -333,10 +356,12 @@
           h("span", { class: "tot" }, money(p.price_cents * q)));
       }));
 
-      document.getElementById("subtotal").textContent = money(total);
-      document.getElementById("total").textContent = money(total);
+      updateTotals();
     }
     draw();
+
+    // Choosing another country can change the shipping cost
+    document.getElementById("country").addEventListener("change", updateTotals);
 
     // Reads the trimmed text of a form field by its id
     const val = (id) => document.getElementById(id).value.trim();
@@ -473,7 +498,19 @@
 
 
   /* ------------------------------------------------------------------------
+     9. SHIPPING PAGE (shipping.html): shows the rates from the database,
+     so the page always matches what the cart charges
+     ------------------------------------------------------------------------ */
+  async function initShipping() {
+    const box = document.getElementById("rates");
+    const { data } = await sb.from("shipping_rates").select("*").eq("active", true).order("country");
+    box.replaceChildren(...(data || []).map((r) =>
+      h("p", {}, `${r.country}: ${money(r.price_cents)}. Free shipping from ${money(r.free_from_cents)}.`)));
+  }
+
+
+  /* ------------------------------------------------------------------------
      THE PARTS PAGES CAN USE (called from the bottom of each HTML file)
      ------------------------------------------------------------------------ */
-  window.Shop = { renderChrome, renderProductGrid, initShop, initProduct, initCart, initAccount };
+  window.Shop = { renderChrome, renderProductGrid, initShop, initProduct, initCart, initAccount, initShipping };
 })();

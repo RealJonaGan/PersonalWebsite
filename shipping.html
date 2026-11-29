@@ -69,7 +69,8 @@
       <p>Netherlands, Belgium and Germany.</p>
 
       <h2>Costs</h2>
-      <p>Netherlands: <span class="todo">€ x,xx</span>. Belgium and Germany: <span class="todo">€ x,xx</span>. Free from <span class="todo">€ xx</span>.</p>
+      <!-- Filled in by assets/app.js (Shop.initShipping) from the shipping_rates table in Supabase -->
+      <div id="rates"><p>Loading…</p></div>
 
       <h2>Delivery time</h2>
       <p>Items are printed to order. Expect <span class="todo">x to x working days</span> before shipping, plus <span class="todo">1 to 3 days</span> delivery. You receive an email when your order ships.</p>
@@ -103,6 +104,7 @@
   <!-- 5. Start this page: fill in the footer and name -->
   <script>
     Shop.renderChrome();
+    Shop.initShipping();
   </script>
 
 </body>
