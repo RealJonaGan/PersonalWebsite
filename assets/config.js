@@ -3,7 +3,7 @@
 window.SHOP_CONFIG = {
   SUPABASE_URL: "https://romaxyypzvsrenjhmuap.supabase.co",
   SUPABASE_PUBLISHABLE_KEY: "sb_publishable__wY-hVPkHH_1sG-eZwWyiQ_CDNy2paL",
-  SITE_NAME: "Jonathan Gan",
+  SITE_NAME: "Hoshira,
   CURRENCY: "EUR",
   LOCALE: "en-NL",
   INSTAGRAM_URL: "https://www.instagram.com/tennis.amateur/"
