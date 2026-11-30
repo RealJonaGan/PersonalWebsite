@@ -300,20 +300,49 @@
 
     let subtotal = 0; // total of the products in the cart, in cents (shipping not included)
 
+    // Discount code: the code the customer applied and what it is worth (in cents).
+    // Again only a PREVIEW: the database checks the code and the amount when the order is placed.
+    let appliedCode = null;
+    let discount = 0;
+
+    // Shows a message under the discount field (an error is drawn in red)
+    const codeMsg = (text, isError) => {
+      const m = document.getElementById("codemsg");
+      m.className = "msg" + (isError ? " err" : "");
+      m.textContent = text;
+    };
+
+    // Checks the applied code again, for example after the cart changed
+    // (a minimum order amount may no longer be reached)
+    async function refreshDiscount() {
+      if (!appliedCode) { discount = 0; return updateTotals(); }
+      const { data } = await sb.rpc("check_discount", { p_code: appliedCode, p_subtotal: subtotal });
+      if (data && data.discount_cents != null) {
+        discount = data.discount_cents;
+      } else {
+        discount = 0;
+        appliedCode = null;
+        codeMsg((data && data.error) || "This code no longer applies.", true);
+      }
+      updateTotals();
+    }
+
     // Shipping cost for the chosen country. Free when the subtotal reaches the free-shipping amount.
     // This is only a PREVIEW: the database calculates the real cost when the order is placed.
     function shippingCents() {
       const r = rates[document.getElementById("country").value];
       if (!r) return 0;
-      return subtotal >= r.free_from_cents ? 0 : r.price_cents;
+      return subtotal - discount >= r.free_from_cents ? 0 : r.price_cents; // free shipping is decided after the discount
     }
 
     // Updates the Subtotal, Shipping and Total lines in the summary
     function updateTotals() {
       const ship = shippingCents();
       document.getElementById("subtotal").textContent = money(subtotal);
+      document.getElementById("discountrow").hidden = discount === 0;   // only show the line when a code is applied
+      document.getElementById("discount").textContent = "−" + money(discount);
       document.getElementById("shipping").textContent = ship === 0 ? "Free" : money(ship);
-      document.getElementById("total").textContent = money(subtotal + ship);
+      document.getElementById("total").textContent = money(subtotal - discount + ship);
     }
 
     // Draws the cart lines and the totals (called again after every change)
@@ -357,11 +386,29 @@
       }));
 
       updateTotals();
+      refreshDiscount();   // re-check the discount code against the new cart
     }
     draw();
 
     // Choosing another country can change the shipping cost
     document.getElementById("country").addEventListener("change", updateTotals);
+
+    // "Apply" button next to the discount field: ask the database if the code works and what it is worth
+    document.getElementById("applycode").addEventListener("click", async () => {
+      const code = document.getElementById("code").value.trim();
+      if (!code) return codeMsg("Enter a discount code first.", true);
+      const { data } = await sb.rpc("check_discount", { p_code: code, p_subtotal: subtotal });
+      if (data && data.discount_cents != null) {
+        appliedCode = code.toUpperCase();
+        discount = data.discount_cents;
+        codeMsg(`Code ${appliedCode} applied.`);
+      } else {
+        appliedCode = null;
+        discount = 0;
+        codeMsg((data && data.error) || "The code could not be checked. Please try again.", true);
+      }
+      updateTotals();
+    });
 
     // Reads the trimmed text of a form field by its id
     const val = (id) => document.getElementById(id).value.trim();
@@ -392,7 +439,8 @@
         p_country: val("country"),
         p_items: items,
         p_note: val("note") || null,
-        p_terms: document.getElementById("terms").checked });
+        p_terms: document.getElementById("terms").checked,
+        p_discount_code: appliedCode });   // the database checks the code again
 
       // Something went wrong: show the message and let the customer try again
       if (error) { msg.className = "msg err"; msg.textContent = error.message; btn.disabled = false; return; }

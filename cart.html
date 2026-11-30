@@ -79,9 +79,22 @@
 
         <!-- Totals: the amounts are filled in by assets/app.js -->
         <div class="nm"><span>Subtotal (incl. VAT)</span><span id="subtotal"></span></div>
+        <!-- Discount line: only visible when a valid code is applied (assets/app.js shows or hides it) -->
+        <div class="nm" id="discountrow" hidden><span>Discount</span><span id="discount"></span></div>
+
         <!-- Shipping: filled in by assets/app.js from the shipping_rates table. Changes with the chosen country; "Free" above the free-shipping amount. -->
         <div class="nm"><span>Shipping (<a href="shipping.html" style="text-decoration:underline">rates</a>)</span><span id="shipping" style="color:var(--muted)"></span></div>
         <div class="nm total"><span>Total</span><span id="total"></span></div>
+
+        <!-- DISCOUNT CODE: the customer types a code and clicks Apply. assets/app.js asks the database
+             if it works. The buttons are type="button" so they do not place the order. -->
+        <div>
+          <div class="codebox">
+            <input id="code" placeholder="Discount code" autocomplete="off" aria-label="Discount code">
+            <button type="button" class="btn" id="applycode">Apply</button>
+          </div>
+          <p class="msg" id="codemsg" role="status"></p>   <!-- "Code applied", or the reason it does not work -->
+        </div>
 
         <!-- CHECKOUT FORM: when submitted, assets/app.js sends the order to Supabase.
              "required" means the order cannot be placed without that field. -->
