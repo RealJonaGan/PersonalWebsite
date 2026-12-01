@@ -753,3 +753,40 @@ h2 {
   padding: 2px 6px;
   border-radius: 4px;
 }
+/* ==========================================================================
+   16. PRODUCT PHOTO GALLERY (product.html)
+   Paste this section at the bottom of assets/style.css too.
+   ========================================================================== */
+
+/* Big photo on top, row of small photos below it */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* One small clickable photo */
+.thumb {
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--ph);
+  overflow: hidden;
+  cursor: pointer;
+}
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                 /* crops instead of stretching */
+}
+.thumb[aria-current=true] {          /* the photo that is shown big right now */
+  border-color: var(--ink);
+}

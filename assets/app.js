@@ -237,8 +237,7 @@
     renderProductGrid("grid");
   }
 
-
-  /* ------------------------------------------------------------------------
+/* ------------------------------------------------------------------------
      6. PRODUCT PAGE (product.html): one product with its description
      The product is chosen by the address, e.g. product.html?id=1234
      ------------------------------------------------------------------------ */
@@ -258,19 +257,25 @@
 
     document.title = `${p.name} | ${cfg.SITE_NAME}`; // browser tab text
 
+    // Extra photos of this product (see supabase/images-upgrade.sql). If the table does not
+    // exist yet or has no rows, the page simply shows the main photo.
+    const { data: extra } = await sb.from("product_images").select("url")
+      .eq("product_id", p.id).order("sort_order").order("created_at");
+
     box.replaceChildren(
-      // Left: photo
-      h("div", { class: "ph" }, p.image_url ? h("img", { src: p.image_url, alt: p.name }) : "ITEM PHOTO"),
+      // Left: photo gallery
+      gallery(p, (extra || []).map((r) => r.url)),
       // Right: name, price, description, stock, add to cart
       h("div", { class: "pinfo" },
         h("h1", {}, p.name),
         h("p", { class: "price" }, money(p.price_cents)),
         h("p", { class: "vat" }, "Incl. VAT. Shipping costs are shown before you order."),
         h("p", { class: "desc" }, p.description || ""),   // the description from Supabase (plain text)
-        h("p", { class: "stock" }, p.stock > 0 ? (p.stock <= 5 ? `Only ${p.stock} left` : "In stock") : "Sold out"),
+        h("p", { class: "stock" }, p.stock > 0 ? (p.stock <= 5 ? t("Only {n} left", { n: p.stock }) : "In stock") : "Sold out"),
         stepper(p),
         h("a", { class: "link", href: "shop.html" }, "← Back to the shop")));
   }
+
 
 
   /* ------------------------------------------------------------------------
