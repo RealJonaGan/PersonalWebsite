@@ -25,6 +25,11 @@
   // The connection to your Supabase database (also used for login)
   const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_PUBLISHABLE_KEY);
 
+  // Small helper used in a few messages: t("Only {n} left", { n: 3 }) fills in the {parts}.
+  // (assets/i18n.js is not needed for this. If you add languages later, it takes over.)
+  const t = (window.I18N && window.I18N.t) || ((text, vars) =>
+    text.replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : m)));
+
   // The name under which the cart is stored in the browser
   const CART_KEY = "shop_cart_v1";
 
@@ -237,7 +242,35 @@
     renderProductGrid("grid");
   }
 
-/* ------------------------------------------------------------------------
+  // Photo gallery for the product page: one big photo, and below it a row of small
+  // photos to click. With only one photo there is no row. The main photo (image_url)
+  // comes first, then the extra photos from the product_images table.
+  function gallery(p, extraUrls) {
+    // List of photo addresses without empty ones and without doubles
+    const urls = [p.image_url, ...extraUrls].filter(Boolean).filter((u, i, all) => all.indexOf(u) === i);
+    if (!urls.length) return h("div", { class: "ph" }, "ITEM PHOTO");
+
+    const main = h("img", { src: urls[0], alt: p.name });   // the big photo
+    const frame = h("div", { class: "ph" }, main);
+    if (urls.length === 1) return frame;
+
+    // Shows photo number i in the big frame and marks its small photo as selected
+    const show = (i) => {
+      main.src = urls[i];
+      thumbs.forEach((b, j) => b.setAttribute("aria-current", String(j === i)));
+    };
+
+    // One small clickable photo per address
+    const thumbs = urls.map((u, i) => h("button", { type: "button", class: "thumb",
+      "aria-label": t("Photo {n} of {total}", { n: i + 1, total: urls.length }),
+      onclick: () => show(i) }, h("img", { src: u, alt: "", loading: "lazy" })));
+    show(0);
+
+    return h("div", { class: "gallery" }, frame, h("div", { class: "thumbs" }, ...thumbs));
+  }
+
+
+  /* ------------------------------------------------------------------------
      6. PRODUCT PAGE (product.html): one product with its description
      The product is chosen by the address, e.g. product.html?id=1234
      ------------------------------------------------------------------------ */
