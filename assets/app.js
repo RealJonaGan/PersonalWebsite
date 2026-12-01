@@ -127,7 +127,7 @@
     const slot = document.getElementById("site-footer");
     if (slot) {
       try {
-        const res = await fetch("footer.html");
+        const res = await fetch("footer.html", { cache: "no-cache" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const tpl = document.createElement("template");
         tpl.innerHTML = await res.text();
