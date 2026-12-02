@@ -154,51 +154,73 @@
 
     updateBadge();
   }
-
-
+  
   /* ------------------------------------------------------------------------
      4. PRODUCTS
      ------------------------------------------------------------------------ */
 
-  // Loads all active products from Supabase.
+  // Loads all active products from Supabase, each with its options (sizes etc.) attached as p.variants.
   // Order: your sort_order first (blank = last), then oldest first.
   async function fetchProducts() {
     const { data, error } = await sb.from("products").select("*").eq("active", true)
       .order("sort_order", { ascending: true, nullsFirst: false })
       .order("created_at");
     if (error) throw error;
+
+    // Options: load all active options at once and hand them to their product.
+    // If the table does not exist yet, the products simply have no options.
+    const { data: vars } = await sb.from("product_variants").select("*").eq("active", true)
+      .order("sort_order").order("created_at");
+    for (const p of data) p.variants = (vars || []).filter((v) => v.product_id === p.id);
     return data;
   }
 
-  // The "- 1 +" stepper and the "Add to cart" button, shared by the shop
-  // cards and the product page. Shows only "Sold out" if there is no stock.
-  function stepper(p) {
+  // Price of a product for a chosen option: the option's own price, or the product price if the option has none
+  const priceOf = (p, v) => (v && v.price_cents != null ? v.price_cents : p.price_cents);
+
+  // Lowest price of a product with options (shown as "From ...")
+  const lowestPrice = (p) => Math.min(...p.variants.map((v) => priceOf(p, v)));
+
+  // The "- 1 +" stepper and the "Add to cart" button, shared by the shop cards and the product page.
+  // p = the product. v = the chosen option, or nothing for a product without options.
+  // Shows only "Sold out" if there is no stock.
+  function stepper(p, v) {
+    const key = v ? `${p.id}:${v.id}` : p.id;                 // what is saved in the cart (see section 2)
+    const stock = v ? v.stock : p.stock;                      // stock of the option, or of the product
+    const name = v ? `${p.name} (${v.label})` : p.name;       // name used in the button labels
     let qty = 1; // quantity chosen but not yet added to the cart
     const qtyEl = h("span", { "aria-live": "polite" }, "1");
     const sync = () => (qtyEl.textContent = qty);
 
-    const dec = h("button", { type: "button", "aria-label": `Remove one ${p.name}`,
+    const dec = h("button", { type: "button", "aria-label": t("Remove one {name}", { name }),
       onclick: () => { qty = Math.max(1, qty - 1); sync(); } }, "−");
-    const inc = h("button", { type: "button", "aria-label": `Add one ${p.name}`,
-      onclick: () => { qty = Math.min(p.stock, qty + 1); sync(); } }, "+");
+    const inc = h("button", { type: "button", "aria-label": t("Add one {name}", { name }),
+      onclick: () => { qty = Math.min(stock, qty + 1); sync(); } }, "+");
 
-    const add = h("button", { type: "button", class: "btn", style: "flex:1", disabled: p.stock <= 0,
+    const add = h("button", { type: "button", class: "btn", style: "flex:1", disabled: stock <= 0,
       onclick: () => {
-        addToCart(p.id, qty, p.stock);
+        addToCart(key, qty, stock);
         add.textContent = "Added";                                       // short confirmation
         setTimeout(() => (add.textContent = "Add to cart"), 1200);
-      } }, p.stock <= 0 ? "Sold out" : "Add to cart");
+      } }, stock <= 0 ? "Sold out" : "Add to cart");
 
-    return p.stock <= 0 ? add : h("div", { class: "row" }, h("div", { class: "step" }, dec, qtyEl, inc), add);
+    return stock <= 0 ? add : h("div", { class: "row" }, h("div", { class: "step" }, dec, qtyEl, inc), add);
   }
 
   // One product card: photo, name + price, stepper. Photo and name link to the product page.
+  // A product with options shows "From ..." and a button to the product page, where the option is chosen.
   function productCard(p) {
     const img = p.image_url ? h("img", { src: p.image_url, alt: p.name, loading: "lazy" }) : "ITEM PHOTO";
+    const hasOptions = p.variants.length > 0;
+    const price = hasOptions ? t("From {price}", { price: money(lowestPrice(p)) }) : money(p.price_cents);
+    const soldOut = hasOptions ? p.variants.every((v) => v.stock <= 0) : false;
+    const action = hasOptions
+      ? h("a", { class: "btn btnlink", href: productUrl(p) }, soldOut ? "Sold out" : "Choose option")
+      : stepper(p);
     return h("article", { class: "card" },
-      h("a", { href: productUrl(p), class: "ph", "aria-label": `View ${p.name}` }, img),
-      h("div", { class: "nm" }, h("a", { href: productUrl(p) }, p.name), h("span", {}, money(p.price_cents))),
-      stepper(p));
+      h("a", { href: productUrl(p), class: "ph", "aria-label": t("View {name}", { name: p.name }) }, img),
+      h("div", { class: "nm" }, h("a", { href: productUrl(p) }, p.name), h("span", {}, price)),
+      action);
   }
 
   // Fills the element with the given id with product cards.
@@ -220,7 +242,6 @@
       console.error(e);
     }
   }
-
 
   /* ------------------------------------------------------------------------
      5. SHOP PAGE (shop.html): category filter buttons
@@ -268,9 +289,7 @@
 
     return h("div", { class: "gallery" }, frame, h("div", { class: "thumbs" }, ...thumbs));
   }
-
-
-  /* ------------------------------------------------------------------------
+/* ------------------------------------------------------------------------
      6. PRODUCT PAGE (product.html): one product with its description
      The product is chosen by the address, e.g. product.html?id=1234
      ------------------------------------------------------------------------ */
@@ -295,18 +314,46 @@
     const { data: extra } = await sb.from("product_images").select("url")
       .eq("product_id", p.id).order("sort_order").order("created_at");
 
+    // Options of this product (sizes etc., see supabase/variants-upgrade.sql).
+    // No options (or no table yet) = a normal product with one price and one stock.
+    const { data: vars } = await sb.from("product_variants").select("*").eq("product_id", p.id).eq("active", true)
+      .order("sort_order").order("created_at");
+    const variants = vars || [];
+    let current = variants.find((v) => v.stock > 0) || variants[0] || null;   // chosen option, first one in stock to start
+
+    // The parts that change when another option is chosen: price, stock text and the buy button
+    const priceEl = h("p", { class: "price" });
+    const stockEl = h("p", { class: "stock" });
+    const buy = h("div", {});
+    const refresh = () => {
+      const stock = current ? current.stock : p.stock;
+      priceEl.textContent = money(priceOf(p, current));
+      stockEl.textContent = stock > 0 ? (stock <= 5 ? t("Only {n} left", { n: stock }) : "In stock") : "Sold out";
+      buy.replaceChildren(stepper(p, current));
+    };
+
+    // The drop-down (only for products with options). The label is option_name from the product, e.g. "Size".
+    const picker = variants.length
+      ? h("label", { class: "optionpick" }, p.option_name || "Option",
+          h("select", { onchange: (e) => { current = variants.find((v) => v.id === e.target.value); refresh(); } },
+            ...variants.map((v) => h("option", { value: v.id, selected: v === current, disabled: v.stock <= 0 },
+              v.stock <= 0 ? `${v.label} – ${t("Sold out")}` : v.label))))
+      : "";
+
     box.replaceChildren(
       // Left: photo gallery
       gallery(p, (extra || []).map((r) => r.url)),
-      // Right: name, price, description, stock, add to cart
+      // Right: name, price, description, option drop-down, stock, add to cart
       h("div", { class: "pinfo" },
         h("h1", {}, p.name),
-        h("p", { class: "price" }, money(p.price_cents)),
+        priceEl,
         h("p", { class: "vat" }, "Incl. VAT. Shipping costs are shown before you order."),
-        h("p", { class: "desc" }, p.description || ""),   // the description from Supabase (plain text)
-        h("p", { class: "stock" }, p.stock > 0 ? (p.stock <= 5 ? t("Only {n} left", { n: p.stock }) : "In stock") : "Sold out"),
-        stepper(p),
+        formatText(p.description),   // the description from Supabase, with **bold**, *italic* and lists
+        picker,
+        stockEl,
+        buy,
         h("a", { class: "link", href: "shop.html" }, "← Back to the shop")));
+    refresh();   // fill in price, stock and the button for the starting option
   }
 
 
@@ -383,15 +430,31 @@
       document.getElementById("total").textContent = money(subtotal - discount + ship);
     }
 
+    // Looks up what a cart key points to. A key is a product id, or "productId:optionId" for a product
+    // with options. Returns nothing if the product or option no longer exists (or the item was
+    // added before the product had options).
+    function lookup(key) {
+      const [pid, vid] = key.split(":");
+      const p = byId[pid];
+      if (!p) return null;
+      if (p.variants.length) {
+        const v = p.variants.find((x) => x.id === vid);
+        if (!v) return null;
+        return { p, v, price: priceOf(p, v), stock: v.stock, name: `${p.name} (${v.label})` };
+      }
+      return { p, v: null, price: p.price_cents, stock: p.stock, name: p.name };
+    }
+
     // Draws the cart lines and the totals (called again after every change)
     function draw() {
-      // Clean up the cart: remove products that no longer exist, and
+      // Clean up the cart: remove items that no longer exist, and
       // lower quantities that are higher than the stock
       const cart = getCart();
-      for (const id of Object.keys(cart)) {
-        if (!byId[id]) { delete cart[id]; continue; }
-        const q = Math.min(cart[id], Math.max(byId[id].stock, 0));
-        if (q > 0) cart[id] = q; else delete cart[id];
+      for (const key of Object.keys(cart)) {
+        const item = lookup(key);
+        if (!item) { delete cart[key]; continue; }
+        const q = Math.min(cart[key], Math.max(item.stock, 0));
+        if (q > 0) cart[key] = q; else delete cart[key];
       }
       saveCart(cart);
 
@@ -405,22 +468,22 @@
       }
       summary.hidden = false;
 
-      // One row per product: photo, name, price, stepper, line total
+      // One row per item: photo, name (with the option), price, stepper, line total
       subtotal = 0;
-      lines.replaceChildren(...entries.map(([id, q]) => {
-        const p = byId[id];
-        subtotal += p.price_cents * q;
+      lines.replaceChildren(...entries.map(([key, q]) => {
+        const { p, price, stock, name } = lookup(key);
+        subtotal += price * q;
         return h("div", { class: "line" },
           h("div", { class: "ph" }, p.image_url ? h("img", { src: p.image_url, alt: p.name }) : "PHOTO"),
           h("div", { class: "info" },
-            h("a", { href: productUrl(p), style: "font-size:17px" }, p.name),
-            h("span", { style: "font-size:15px;color:var(--muted)" }, `${money(p.price_cents)} each`),
-            h("button", { type: "button", class: "rm", onclick: () => { setQty(id, 0); draw(); } }, `Remove ${p.name}`)),
+            h("a", { href: productUrl(p), style: "font-size:17px" }, name),
+            h("span", { style: "font-size:15px;color:var(--muted)" }, t("{price} each", { price: money(price) })),
+            h("button", { type: "button", class: "rm", onclick: () => { setQty(key, 0); draw(); } }, t("Remove {name}", { name }))),
           h("div", { class: "step" },
-            h("button", { type: "button", "aria-label": `Remove one ${p.name}`, onclick: () => { setQty(id, q - 1); draw(); } }, "−"),
+            h("button", { type: "button", "aria-label": t("Remove one {name}", { name }), onclick: () => { setQty(key, q - 1); draw(); } }, "−"),
             h("span", {}, q),
-            h("button", { type: "button", "aria-label": `Add one ${p.name}`, disabled: q >= p.stock, onclick: () => { setQty(id, q + 1); draw(); } }, "+")),
-          h("span", { class: "tot" }, money(p.price_cents * q)));
+            h("button", { type: "button", "aria-label": t("Add one {name}", { name }), disabled: q >= stock, onclick: () => { setQty(key, q + 1); draw(); } }, "+")),
+          h("span", { class: "tot" }, money(price * q)));
       }));
 
       updateTotals();
@@ -458,7 +521,10 @@
       const msg = document.getElementById("msg");
 
       // Turn the cart into the list the database expects
-      const items = Object.entries(getCart()).map(([product_id, quantity]) => ({ product_id, quantity }));
+      const items = Object.entries(getCart()).map(([key, quantity]) => {
+        const [product_id, variant_id] = key.split(":");   // variant_id is empty for products without options
+        return { product_id, variant_id: variant_id || null, quantity };
+      });
       if (!items.length) return;
 
       btn.disabled = true;                      // prevents double orders
@@ -493,8 +559,7 @@
     });
   }
 
-
-  /* ------------------------------------------------------------------------
+   /* ------------------------------------------------------------------------
      8. ACCOUNT PAGE (account.html): sign in, sign up, my orders
      ------------------------------------------------------------------------ */
   async function initAccount() {
@@ -515,7 +580,7 @@
         h("div", { id: "orders" }, h("p", { class: "empty" }, "Loading…")));
 
       const { data, error } = await sb.from("orders")
-        .select("id, created_at, status, total_cents, order_items(quantity, unit_price_cents, products(name))")
+        .select("id, created_at, status, total_cents, order_items(quantity, unit_price_cents, variant_label, products(name))")
         .order("created_at", { ascending: false });   // newest first
 
       const list = document.getElementById("orders");
@@ -526,7 +591,7 @@
       list.replaceChildren(...data.map((r) => h("div", { class: "order" },
         h("div", { class: "nm" }, h("span", {}, `Order ${r.id.slice(0, 8).toUpperCase()}`), h("span", {}, money(r.total_cents))),
         h("p", { class: "msg", style: "color:var(--muted)" }, `${new Date(r.created_at).toLocaleDateString(cfg.LOCALE)} · Status: ${r.status}`),
-        ...r.order_items.map((i) => h("p", { class: "msg" }, `${i.quantity} × ${i.products?.name ?? "Item"} (${money(i.unit_price_cents)})`)))));
+        ...r.order_items.map((i) => h("p", { class: "msg" }, `${i.quantity} × ${i.products?.name ?? "Item"}${i.variant_label ? " (" + i.variant_label + ")" : ""} (${money(i.unit_price_cents)})`)))));
     }
 
     // Already logged in? Go straight to the orders.
@@ -581,7 +646,6 @@
     };
     draw();
   }
-
 
   /* ------------------------------------------------------------------------
      9. SHIPPING PAGE (shipping.html): shows the rates from the database,

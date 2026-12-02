@@ -50,12 +50,12 @@ Deno.serve(async (req) => {
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
   const { data: items } = await db
     .from("order_items")
-    .select("quantity, unit_price_cents, products(name)")
+    .select("quantity, unit_price_cents, variant_label, products(name)")
     .eq("order_id", record.id);
 
   // 4. Build the shared parts of the emails
   const rows = (items ?? [])
-    .map((i: any) => `<tr><td>${esc(i.products?.name)}</td><td>${i.quantity} × ${eur(i.unit_price_cents)}</td></tr>`)
+    .map((i: any) => `<tr><td>${esc(i.products?.name)}${i.variant_label ? " (" + esc(i.variant_label) + ")" : ""}</td><td>${i.quantity} × ${eur(i.unit_price_cents)}</td></tr>`)
     .join("");
   // Shipping line (record.shipping_cents is saved by place_order). total_cents already includes shipping.
   const shipRow = `<tr><td>Shipping</td><td>${record.shipping_cents ? eur(record.shipping_cents) : "Free"}</td></tr>`;

@@ -790,3 +790,33 @@ h2 {
 .thumb[aria-current=true] {          /* the photo that is shown big right now */
   border-color: var(--ink);
 }
+/* ==========================================================================
+   20. PRODUCT OPTIONS (product page drop-down, button on the shop cards)
+   Paste this section at the bottom of assets/style.css too.
+   ========================================================================== */
+
+/* "Size" label with the drop-down under it */
+.optionpick {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  max-width: 320px;
+}
+.optionpick select {
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: var(--bg);
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+/* A link that looks like the "Add to cart" button ("Choose option" on the shop cards) */
+.btnlink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
