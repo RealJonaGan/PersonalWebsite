@@ -154,7 +154,8 @@
 
     updateBadge();
   }
-  
+
+
   /* ------------------------------------------------------------------------
      4. PRODUCTS
      ------------------------------------------------------------------------ */
@@ -243,6 +244,7 @@
     }
   }
 
+
   /* ------------------------------------------------------------------------
      5. SHOP PAGE (shop.html): category filter buttons
      ------------------------------------------------------------------------ */
@@ -262,6 +264,54 @@
     draw();
     renderProductGrid("grid");
   }
+
+  // Turns the product description into formatted text. Safe: the text is never inserted as HTML,
+  // only the few marks below are turned into formatting.
+  //   **bold**           makes text bold
+  //   *italic*           makes text italic
+  //   empty line         starts a new paragraph
+  //   new line           stays a line break inside the paragraph
+  //   lines starting with "- "   become a bullet list
+  function formatText(text) {
+    const box = h("div", { class: "desc" });
+    const blocks = String(text || "").trim().split(/\n{2,}/);        // paragraphs are separated by an empty line
+    for (const block of blocks) {
+      if (!block.trim()) continue;
+      // Cut the block into groups of lines: a group of "- " lines is a list, other lines are a paragraph
+      const groups = [];
+      for (const line of block.split("\n")) {
+        const isBullet = /^\s*-\s+/.test(line);
+        const last = groups[groups.length - 1];
+        if (last && last.bullet === isBullet) last.lines.push(line);
+        else groups.push({ bullet: isBullet, lines: [line] });
+      }
+      for (const g of groups) {
+        if (g.bullet) {
+          // bullet list: one item per line
+          box.append(h("ul", {}, ...g.lines.map((l) => h("li", {}, ...inlineMarks(l.replace(/^\s*-\s+/, ""))))));
+        } else {
+          // normal paragraph: single new lines become line breaks
+          box.append(h("p", {}, ...g.lines.flatMap((l, i) => (i ? [h("br"), ...inlineMarks(l)] : inlineMarks(l)))));
+        }
+      }
+    }
+    return box;
+  }
+
+  // Finds **bold** and *italic* inside one line and returns a list of text and elements
+  function inlineMarks(line) {
+    const parts = [];
+    const re = /\*\*(.+?)\*\*|\*(.+?)\*/g;
+    let last = 0, m;
+    while ((m = re.exec(line))) {
+      if (m.index > last) parts.push(line.slice(last, m.index));                       // plain text before the mark
+      parts.push(m[1] !== undefined ? h("strong", {}, m[1]) : h("em", {}, m[2]));      // the bold or italic part
+      last = re.lastIndex;
+    }
+    if (last < line.length) parts.push(line.slice(last));                              // plain text after the last mark
+    return parts;
+  }
+
 
   // Photo gallery for the product page: one big photo, and below it a row of small
   // photos to click. With only one photo there is no row. The main photo (image_url)
@@ -289,7 +339,9 @@
 
     return h("div", { class: "gallery" }, frame, h("div", { class: "thumbs" }, ...thumbs));
   }
-/* ------------------------------------------------------------------------
+
+
+  /* ------------------------------------------------------------------------
      6. PRODUCT PAGE (product.html): one product with its description
      The product is chosen by the address, e.g. product.html?id=1234
      ------------------------------------------------------------------------ */
@@ -559,7 +611,8 @@
     });
   }
 
-   /* ------------------------------------------------------------------------
+
+  /* ------------------------------------------------------------------------
      8. ACCOUNT PAGE (account.html): sign in, sign up, my orders
      ------------------------------------------------------------------------ */
   async function initAccount() {
@@ -646,6 +699,7 @@
     };
     draw();
   }
+
 
   /* ------------------------------------------------------------------------
      9. SHIPPING PAGE (shipping.html): shows the rates from the database,
