@@ -790,6 +790,24 @@ h2 {
 .thumb[aria-current=true] {          /* the photo that is shown big right now */
   border-color: var(--ink);
 }
+/* 19. FORMATTED DESCRIPTION (product.html) */
+.pinfo .desc {
+  white-space: normal;               /* the code makes the line breaks and paragraphs itself */
+}
+.pinfo .desc p {                     /* space between paragraphs */
+  margin: 0 0 14px;
+}
+.pinfo .desc strong {                /* bold text: darker and a bit heavier than the grey body text */
+  font-weight: 500;
+  color: var(--ink);
+}
+.pinfo .desc ul {                    /* bullet list */
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+.pinfo .desc li {
+  margin-bottom: 6px;
+}
 /* ==========================================================================
    20. PRODUCT OPTIONS (product page drop-down, button on the shop cards)
    Paste this section at the bottom of assets/style.css too.
