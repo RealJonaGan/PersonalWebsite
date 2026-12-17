@@ -1,99 +1,118 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <!-- ==========================================================================
-     WELCOME PAGE (index.html)
+     HOME PAGE (index.html)
      Page order, top to bottom:
        1. Header with menu
-       2. Hero: circle, big title, short line, two buttons
-       3. About: photo placeholder + your story
-       4. From the shop: first 3 products, loaded from Supabase
-       5. Footer (loaded from footer.html)
-     The look comes from assets/style.css. The behaviour comes from the
-     scripts at the very bottom of this file.
+       2. Hero: name, short intro, buttons, 3D scene    -> assets/js/hero-3d.js
+       3. About: photo and bio
+       4. Tennis × Data: serve chart and skill bars    -> assets/js/serve-chart.js
+          and the KNLTB rating chart                  -> assets/js/rating-chart.js
+       5. Selected work: project cards                 -> assets/js/sections.js
+       6. Contact
+       7. Footer with "Cookie settings"                -> assets/js/consent.js
+     The look comes from assets/css/style.css.
      ========================================================================== -->
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jonathan Gan</title>
+  <meta name="claude:search" content="A one-page personal website draft with a 3D tennis ball floating over a dot-matrix court in the opening screen. Sections cover an about bio, a tennis and data analytics showcase with a serve placement chart on a full top-down tennis court, a rating history bar chart, project cards and contact links. Deep pine and stone colours with an optic yellow accent, like a modern portfolio or personal landing page.">
+  <meta name="description" content="Jonathan Gan: data analytics, digital and tennis, from Amsterdam.">
 
-  <!-- Fonts from Google: Cormorant Garamond (headings) and Inter (body text) -->
+  <!-- Fonts: Space Grotesk (titles) and Inter (text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 
-  <!-- All colors, sizes and spacing for the site -->
-  <link rel="stylesheet" href="assets/style.css?v=20261203">
-
-  <title>Welcome</title> <!-- text shown on the browser tab -->
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
 
   <!-- ======================================================================
-       1. HEADER: your name on the left, menu on the right
+       1. HEADER
        ====================================================================== -->
-  <header class="wrap site-header">
-
-    <!-- Your name. The text is replaced by SITE_NAME from assets/config.js (data-site-name is the marker). -->
-    <a class="brand" href="index.html" data-site-name>[YOUR NAME]</a>
-
-    <nav aria-label="Main">
-      <a href="index.html" aria-current="page">Home</a>  <!-- aria-current underlines the page you are on -->
-      <a href="shop.html">Shop</a>
-      <a href="index.html#about">About</a>               <!-- jumps down to the About section below -->
-      <a href="#">Contact</a>                            <!-- TODO: replace # with your Contact page or a mailto: link -->
-
-      <!-- Cart button with a small bag icon and the number of items.
-           The number inside data-cart-count is updated automatically by assets/app.js. -->
-      <a class="cart-link" href="cart.html" aria-label="Cart, 0 items">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B2A27" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 8h14l-1.2 11H6.2L5 8z"/>
-          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
-        </svg>
-        <span>Cart (<span data-cart-count>0</span>)</span>
-      </a>
-    </nav>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#"><span class="brand-dot"></span>Jonathan Gan</a>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#passions">Tennis × Data</a>
+        <a href="#work">Work</a>
+        <a class="keep-on-mobile" href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
 
   <!-- ======================================================================
-       2. HERO: the first thing visitors see
+       2. HERO
+       The <canvas> is filled with the 3D scene by assets/js/hero-3d.js.
        ====================================================================== -->
-  <section class="hero">
+  <section class="hero" aria-label="Introduction">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
 
-    <!-- Green brush-stroke circle (decorative, hidden from screen readers) -->
-    <svg width="160" height="160" viewBox="0 0 160 160" fill="none" aria-hidden="true">
-      <path d="M80 14a66 66 0 1 1-46 18" stroke="#6F7F6A" stroke-width="5" stroke-linecap="round"/>
-    </svg>
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="tags">
+          <span>Data analytics</span>
+          <span>Digital</span>
+          <span>Tennis</span>
+          <span>Amsterdam</span>
+        </div>
 
-    <h1>Welcome. Deep Breathe In.</h1>   <!-- main title: edit the text here -->
-    <p>......Deep breath out</p>          <!-- short line under the title -->
+        <h1>Jonathan Gan</h1>
+        <p class="hero-lead">
+          I turn data into decisions, and I bring the same energy to the court.
+          Curious, fast-moving and always building something new.
+        </p>
 
-    <!-- Two buttons: the filled one goes to the shop, the outlined one scrolls to About -->
-    <div class="actions">
-      <a class="pill solid" href="shop.html">Visit the shop</a>
-      <a class="pill" href="#about">About us</a>
+        <div class="buttons">
+          <a class="btn primary" href="https://www.linkedin.com/in/jonathan-gan/" target="_blank" rel="noopener" data-track="linkedin">Connect on LinkedIn</a>
+          <a class="btn" href="#passions">See what drives me</a>
+        </div>
+      </div>
     </div>
+
+    <div class="scroll-cue">Scroll</div>
   </section>
 
 
   <!-- ======================================================================
-       3. ABOUT: photo on the left, your story on the right
-          id="about" is the target of the "About" links above
+       3. ABOUT
+       Photo: assets/img/jonathan-nadal.jpg (colour-graded to match the site).
+       TODO: replace the bio with your own.
        ====================================================================== -->
-  <section class="about" id="about">
-    <div class="in">
+  <section class="band about" id="about">
+    <div class="wrap">
 
-      <!-- TODO: replace this placeholder box with your own photo later -->
-      <div class="photo">PORTRAIT OR STUDIO PHOTO</div>
+      <figure class="photo">
+        <img src="assets/img/jonathan-nadal.jpg" width="960" height="1200"
+             alt="Jonathan smiling with a thumbs up next to Rafael Nadal">
+        <figcaption>With Rafa Nadal, one of my tennis heroes</figcaption>
+      </figure>
 
       <div>
-        <h2>Moments Given Form</h2>
+        <h2>Analytical mind, competitive heart</h2>
         <p>
-Some moments are too profound to stay trapped behind a glowing screen.
-Photos fade into endless digital folders, yet the weight of a graduation cap, the quiet warmth of a shared embrace, or the enduring presence of someone we have loved and lost deserves to exist in the physical world—where it can be seen, held, and remembered every single day.
-We started our studio with a simple, deeply personal conviction: memories shouldn't just be stored; they should be felt.</p>
-        <a class="link" href="#">Read more</a>   <!-- TODO: replace # with a longer About page -->
+          <strong>Placeholder bio, to replace with your own words.</strong>
+          I work where data meets the digital world: building dashboards, finding the signal
+          in messy numbers and turning it into something people act on. Off the screen you will
+          find me on a tennis court, working on my serve and keeping score of everything.
+        </p>
+        <p>
+          I like ideas that move quickly from a sketch to something real, and I like teams that
+          are honest about what the numbers say.
+        </p>
+
+        <div class="facts">
+          <div><b>Data</b><span>Your role and company</span></div>
+          <div><b>Digital</b><span>Tools you use most</span></div>
+          <div><b>Tennis</b><span>Your club or level</span></div>
+        </div>
       </div>
 
     </div>
@@ -101,50 +120,141 @@ We started our studio with a simple, deeply personal conviction: memories should
 
 
   <!-- ======================================================================
-       4. FROM THE SHOP: the first 3 products
-          The empty <div id="featured"> is filled by assets/app.js with
-          products from Supabase, in the order set by sort_order.
+       4. TENNIS × DATA
+       The court drawing and the four numbers are filled by assets/js/serve-chart.js.
+       The skill bars are filled by assets/js/sections.js.
        ====================================================================== -->
-  <section class="wrap" style="padding-top:112px;padding-bottom:0"> <!-- extra space above this section -->
+  <section class="band passions" id="passions">
+    <div class="wrap">
 
-    <div class="section-head">
-      <h2>From the shop</h2>
-      <a class="link" href="shop.html">View all items</a>
+      <div class="section-head">
+        <h2>Two passions, one way of thinking</h2>
+        <p>Tennis is a game of patterns, angles and small margins. So is analytics. Here is how they meet.</p>
+      </div>
+
+      <div class="panels">
+
+        <article class="panel">
+          <h3>Where my serves land</h3>
+          <p>Every serve is a data point. Tracking where it lands shows what works under pressure.</p>
+
+          <div class="switch" role="group" aria-label="Which serve">
+            <button type="button" data-serve="first" aria-pressed="true">First serve</button>
+            <button type="button" data-serve="second" aria-pressed="false">Second serve</button>
+          </div>
+
+          <svg id="serve-chart" role="img" aria-label="Tennis court seen from above, with the landing spot of each serve in the service box across the net"></svg>
+
+          <div class="legend"><span>In</span><span class="out">Fault</span></div>
+
+          <div class="kpis">
+            <div><b id="stat-in">–</b><span>Serves in</span></div>
+            <div><b id="stat-wide">–</b><span>Wide</span></div>
+            <div><b id="stat-body">–</b><span>Body</span></div>
+            <div><b id="stat-t">–</b><span>Down the T</span></div>
+          </div>
+          <p class="note">Sample data for the draft. Wide, body and T are shares of serves in. Replace it with your own match tracking.</p>
+        </article>
+
+        <article class="panel">
+          <h3>What I bring as a product owner</h3>
+          <p>Turning business goals into a clear backlog, and shipping value in short, measurable sprints with Scrum and DevOps teams.</p>
+          <div class="skills" id="skills"></div>
+          <p class="note">Placeholder skills and levels. Tell me yours and I will set them.</p>
+        </article>
+
+        <!-- KNLTB rating: chart drawn by assets/js/rating-chart.js -->
+        <article class="panel rating-panel">
+          <div class="rating-head">
+            <div>
+              <h3>Three seasons: singles rating from 7.95 to 6.21</h3>
+              <p>My official KNLTB rating at the end of each season. In Dutch tennis a lower rating means a stronger player, so the chart is flipped: taller bars mean better tennis.</p>
+            </div>
+            <div class="rating-figures">
+              <div><b>6.2126</b><span>Singles rating now</span></div>
+              <div><b>6.5470</b><span>Doubles rating now</span></div>
+              <div><b>1.74</b><span>Points better in singles since 2023</span></div>
+              <div><b>134</b><span>Rated matches in three seasons</span></div>
+            </div>
+          </div>
+          <svg id="rating-chart" role="img" aria-label="Bar chart of my KNLTB rating at the end of each season. Singles: 7.95 at the start, 7.21 after 2023-24, 7.24 after 2024-25, 6.21 after 2025-26. Doubles: 7.73 at the start, 7.95, 7.07, 6.55."></svg>
+          <div class="legend"><span>Singles</span><span class="doubles">Doubles</span></div>
+          <p class="note">Source: KNLTB player profile (profiel.knltb.nl), December 2026.</p>
+        </article>
+
+      </div>
     </div>
-
-    <div class="grid" id="featured"></div>
-
   </section>
 
 
   <!-- ======================================================================
-       5. FOOTER: empty spot. assets/app.js loads footer.html into it,
-          so the footer is edited in one place and shared by every page.
+       5. SELECTED WORK (cards are listed in assets/js/sections.js)
        ====================================================================== -->
-  <div id="site-footer"></div>
+  <section class="band" id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <div class="cards" id="project-cards"></div>
+    </div>
+  </section>
 
 
   <!-- ======================================================================
-       SCRIPTS: keep them in this order, each one depends on the one above
+       6. CONTACT
        ====================================================================== -->
+  <section class="band contact" id="contact">
+    <!-- decorative rings in the background -->
+    <svg class="contact-rings" viewBox="0 0 400 400" aria-hidden="true">
+      <g fill="none" stroke="#d7f24a" stroke-width="0.6">
+        <circle cx="200" cy="200" r="60"/>
+        <circle cx="200" cy="200" r="110" stroke-dasharray="2 6"/>
+        <circle cx="200" cy="200" r="160"/>
+        <circle cx="200" cy="200" r="198" stroke-dasharray="1 8"/>
+      </g>
+    </svg>
 
-  <!-- 1. Supabase library (talks to your database) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.4"></script>
+    <div class="wrap">
+      <h2>Let's build something, or play a set</h2>
+      <p>Open to conversations about data, digital projects and a good hit on the court.</p>
+      <div class="buttons">
+        <a class="btn primary" href="https://www.linkedin.com/in/jonathan-gan/" target="_blank" rel="noopener" data-track="linkedin">LinkedIn</a>
+        <a class="btn" href="https://www.instagram.com/tennis.amateur/" target="_blank" rel="noopener" data-track="instagram">Instagram @tennis.amateur</a>
+      </div>
+    </div>
+  </section>
 
-  <!-- 2. Your settings: Supabase URL and key, site name, Instagram link -->
-  <script src="assets/config.js?v=20261203"></script>
 
-  <!-- 3. Shop logic: loads products, cart count, shared footer -->
-  <script src="assets/app.js?v=20261203"></script>
+  <!-- ======================================================================
+       7. FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year"></span> Jonathan Gan</span>
+      <span>
+        <a href="privacy.html">Privacy</a>
+        <button type="button" data-consent-open>Cookie settings</button>
+      </span>
+    </div>
+  </footer>
 
-  <!-- 4. Cookie consent banner for analytics (accept / decline) -->
-  <script src="assets/consent.js?v=20261203"></script>
 
-  <!-- 5. Start this page: fill in the footer and name, then show the first 3 products -->
-  <script>
-    Shop.renderChrome("home");
-    Shop.renderProductGrid("featured", { limit: 3 });
-  </script>
+  <!-- ======================================================================
+       SCRIPTS
+       ====================================================================== -->
+  <!-- Cookie banner + Google Analytics (only after Accept) -->
+  <script src="assets/js/consent.js"></script>
+
+  <!-- Skill bars, project cards, header, footer year -->
+  <script src="assets/js/sections.js"></script>
+
+  <!-- Serve chart on the tennis court -->
+  <script src="assets/js/serve-chart.js"></script>
+
+  <!-- KNLTB rating bar chart -->
+  <script src="assets/js/rating-chart.js"></script>
+
+  <!-- three.js 3D library, then the hero scene that uses it -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/js/hero-3d.js"></script>
 
 </body>
 </html>
