@@ -1,118 +1,79 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <!-- ==========================================================================
      PRIVACY POLICY (privacy.html)
-     Page order, top to bottom:
-       1. Header with menu
-       2. The text of this page (a TEMPLATE: fill in every yellow field,
-          then have it checked before you go live)
-       3. Footer (loaded from footer.html)
-     The look comes from assets/style.css. The behaviour comes from the
-     scripts at the very bottom of this file.
+     Based on the privacy page of the previous site, rewritten for a personal
+     site: the only personal data is Google Analytics, and only after consent.
+     TODO: add a contact email address in section 1 and section 5.
      ========================================================================== -->
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- makes the page fit phone screens -->
-
-  <!-- Fonts from Google: Cormorant Garamond (headings) and Inter (body text) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy</title>
+  <meta name="description" content="How jonathan-gan.com handles personal data and cookies.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-
-  <!-- All colors, sizes and spacing for the site -->
-  <link rel="stylesheet" href="assets/style.css">
-
-  <title>Privacy policy</title> <!-- text shown on the browser tab -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* Only for this page: a calm, readable text column */
+    .policy { max-width: 760px; }
+    .policy h1 { font-size: clamp(36px, 6vw, 52px); margin-bottom: 24px; }
+    .policy h2 { font-size: 24px; margin: 36px 0 10px; }
+    .policy p, .policy li { color: var(--ink-soft); font-size: 17px; }
+    .policy p + p { margin-top: 12px; }
+    .policy .back { display: inline-block; margin-bottom: 32px; color: var(--ink); }
+  </style>
 </head>
 
 <body>
 
-  <!-- ======================================================================
-       1. HEADER: your name on the left, menu on the right
-       ====================================================================== -->
-  <header class="wrap site-header">
-
-    <!-- Your name. The text is replaced by SITE_NAME from assets/config.js (data-site-name is the marker). -->
-    <a class="brand" href="index.html" data-site-name>[YOUR NAME]</a>
-
-    <nav aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="shop.html">Shop</a>
-      <a href="index.html#about">About</a>               <!-- goes to the About section on the welcome page -->
-      <a href="#">Journal</a>                            <!-- TODO: replace # with your Journal page -->
-      <a href="#">Contact</a>                            <!-- TODO: replace # with your Contact page or a mailto: link -->
-      <!-- The "Account" link is added automatically by assets/app.js -->
-
-      <!-- Cart button with a small bag icon and the number of items.
-           The number inside data-cart-count is updated automatically by assets/app.js. -->
-      <a class="cart-link" href="cart.html" aria-label="Cart, 0 items">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B2A27" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 8h14l-1.2 11H6.2L5 8z"/>
-          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
-        </svg>
-        <span>Cart (<span data-cart-count>0</span>)</span>
-      </a>
-    </nav>
+  <header class="site-header solid">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Jonathan Gan</a>
+      <nav aria-label="Main">
+        <a class="keep-on-mobile" href="index.html">Home</a>
+      </nav>
+    </div>
   </header>
 
-  <!-- ======================================================================
-       2. MAIN CONTENT: the text of the page
-          Yellow marks (class="todo") are details only you can fill in.
-          Remove the "todo" class from a mark once you have filled it in.
-       ====================================================================== -->
-  <main class="wrap">
-    <h1 class="page-title">Privacy policy</h1>
-    <div class="legal">
+  <main class="band" style="padding-top: 120px">
+    <div class="wrap policy">
+      <a class="back" href="index.html">← Back to the homepage</a>
+      <h1>Privacy policy</h1>
+      <p>Last updated: December 2026.</p>
 
-      <h2>Controller</h2>
-      <p><span class="todo">Business name</span>, <span class="todo">address</span>, <span class="todo">email</span>.</p>
+      <h2>1. Who is responsible</h2>
+      <p>Jonathan Gan, the owner of this personal website (jonathan-gan.com), based in the Netherlands. You can reach me through <a href="https://www.linkedin.com/in/jonathan-gan/" target="_blank" rel="noopener">LinkedIn</a>.</p>
 
-      <h2>What we collect and why</h2>
-      <p>Order data (name, address, email, order contents, optional note) to process and ship your order. Legal basis: performance of the contract.</p>
-      <p>Account data (email and a protected password) so you can view your orders.</p>
-      <p>Accounting data, kept for 7 years because of the legal retention duty.</p>
-      <p>Analytics (Google Analytics), only if you accept it in the cookie banner. Legal basis: consent.</p>
+      <h2>2. What I collect and why</h2>
+      <p>This site has no forms, accounts or shop, so I do not ask for your name, email or address.</p>
+      <p>I use Google Analytics to understand how the site is used (which pages are visited, roughly from where, on which device), but only if you accept it in the cookie banner. IP addresses are anonymised. Legal basis: your consent.</p>
 
-      <h2>Who receives it</h2>
-      <p>Supabase (database and login, region <span class="todo">region of your Supabase project</span>), Resend (order emails), Google (analytics, only with consent), <span class="todo">shipping carrier and payment provider</span>. With these processors we have data processing agreements.</p>
+      <h2>3. Who receives it</h2>
+      <p>Google (Google Analytics), only after your consent. The site itself is hosted on GitHub Pages, which, like any web host, processes your IP address to deliver the pages.</p>
 
-      <h2>Cookies and local storage</h2>
-      <p>Your cart and your cookie choice are stored in your browser and are strictly necessary. Analytics cookies are only placed after consent. You can change your choice with "Cookie settings" in the footer.</p>
+      <h2>4. Cookies and local storage</h2>
+      <p>Your cookie choice is saved in your browser so the banner does not appear on every visit. This is strictly necessary. Analytics cookies are only placed after you accept. You can change your choice at any time with “Cookie settings” in the footer; I will ask again after about six months.</p>
 
-      <h2>Your rights</h2>
-      <p>You can ask for access, correction, deletion, restriction and portability of your data, and object to processing. Email <span class="todo">your email</span>. You can also complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>
+      <h2>5. Your rights</h2>
+      <p>You can ask for access, correction, deletion, restriction and portability of your data, and object to processing. Contact me through LinkedIn. You can also complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>
     </div>
   </main>
 
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year"></span> Jonathan Gan</span>
+      <span>
+        <a href="privacy.html">Privacy</a>
+        <button type="button" data-consent-open>Cookie settings</button>
+      </span>
+    </div>
+  </footer>
 
-  <!-- ======================================================================
-       FOOTER: empty spot. assets/app.js loads footer.html into it,
-       so the footer is edited in one place and shared by every page.
-       ====================================================================== -->
-  <div id="site-footer"></div>
-
-
-  <!-- ======================================================================
-       SCRIPTS: keep them in this order, each one depends on the one above
-       ====================================================================== -->
-
-  <!-- 1. Supabase library (talks to your database and handles login) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.4"></script>
-
-  <!-- 2. Your settings: Supabase URL and key, site name, Instagram link -->
-  <script src="assets/config.js"></script>
-
-  <!-- 3. Shop logic: products, cart, checkout, account, shared footer -->
-  <script src="assets/app.js"></script>
-
-  <!-- 4. Cookie consent banner for analytics (accept / decline) -->
-  <script src="assets/consent.js"></script>
-
-  <!-- 5. Start this page: fill in the footer and name -->
-  <script>
-    Shop.renderChrome();
-  </script>
-
+  <script src="assets/js/consent.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
