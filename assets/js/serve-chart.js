@@ -109,8 +109,9 @@
   const line = (x1, y1, x2, y2, extra = "") =>
     `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${extra}/>`;
 
-  const label = (x, y, text, anchor = "middle") =>
-    `<text x="${x}" y="${y}" text-anchor="${anchor}">${text}</text>`;
+  // extra: an optional class, e.g. "minor" for labels hidden on phones
+  const label = (x, y, text, anchor = "middle", extra = "") =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${extra}">${text}</text>`;
 
   function drawCourtLines() {
     const { length, width } = COURT;
@@ -193,10 +194,10 @@
       ${drawServes(serves)}
       ${drawServer()}
       <g class="court-labels">
-        ${label(NET_X, -1.25, "Net")}
-        ${label(SERVER.x - 0.7, SERVER.y - 0.7, "Server", "end")}
-        ${label(SERVICE_LEFT, COURT.width + 1.2, "Service line")}
-        ${label(0, COURT.width + 1.2, "Baseline", "start")}
+        ${label(NET_X, -0.95, "Net")}
+        ${label(SERVER.x - 0.6, SERVER.y - 0.9, "Server", "end")}
+        ${label(SERVICE_LEFT, COURT.width + 1.2, "Service line", "middle", "minor")}
+        ${label(0, COURT.width + 1.2, "Baseline", "start", "minor")}
       </g>`;
 
     // Numbers: share of serves in, and where the good ones went
