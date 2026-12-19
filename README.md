@@ -15,7 +15,8 @@ Plain HTML, CSS and JavaScript. No build step.
 | `assets/js/consent.js` | Cookie banner and Google Analytics (G-KEDYZ91RNH, only after Accept) |
 | `assets/js/sections.js` | Skill bars and project cards: edit the lists at the top |
 | `assets/js/serve-chart.js` | Serve chart on a real tennis court |
-| `assets/js/rating-chart.js` | KNLTB rating chart: add a line per new season |
+| `data/knltb-ratings.xlsx` | KNLTB ratings: open in Excel, add a row per new season, upload again |
+| `assets/js/rating-chart.js` | Reads the Excel file and draws the rating chart |
 | `assets/js/hero-3d.js` | 3D tennis ball scene (three.js) |
 | `assets/img/jonathan-nadal.jpg` | Portrait photo |
 | `assets/img/og-image.jpg` | Preview image when the link is shared (LinkedIn, WhatsApp) |

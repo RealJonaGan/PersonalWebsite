@@ -1,33 +1,108 @@
 /* ==========================================================================
    KNLTB RATING CHART (assets/js/rating-chart.js)
    Bar chart of Jonathan's official KNLTB rating, singles and doubles,
-   at the start of 2023-24 and at the end of each of the three seasons since.
+   per season. The numbers live in an Excel file, data/knltb-ratings.xlsx,
+   so they can be updated in Excel without touching code.
 
    KNLTB ratings run from 9 (beginner) to 1 (top player): LOWER IS BETTER.
    So bars grow from a weak rating (BASELINE) towards a strong one:
    a bigger bar means a better player.
 
-   Source: profiel.knltb.nl > Wedstrijdgeschiedenis, read December 2026.
-   To update after a new season, add a line to SEASONS.
+   How to add a new season: open data/knltb-ratings.xlsx in Excel, add a
+   row at the bottom of the "Ratings" sheet, save, and upload the file to
+   GitHub. The site picks it up on reload.
    ========================================================================== */
 (function () {
 
   /* ------------------------------------------------------------------------
      1. DATA
-     singles / doubles: rating at that moment
-     matches: rated matches played in that season (singles + doubles)
      ------------------------------------------------------------------------ */
-  const SEASONS = [
-    { label: "Start",   sublabel: "autumn 2023", singles: 7.9503, doubles: 7.7319, matches: null },
-    { label: "2023–24", sublabel: "end of season", singles: 7.2127, doubles: 7.9454, matches: 27 + 10 },
-    { label: "2024–25", sublabel: "end of season", singles: 7.2391, doubles: 7.0664, matches: 27 + 19 },
-    { label: "2025–26", sublabel: "now",           singles: 6.2126, doubles: 6.5470, matches: 40 + 11 },
+
+  // The Excel file, and the small library (SheetJS) that reads it in the browser
+  const EXCEL_FILE = "data/knltb-ratings.xlsx";
+  const SHEET_NAME = "Ratings";
+  const EXCEL_READER = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.mini.min.js";
+
+  // Shown only if the Excel file can't be read (offline, or in a preview)
+  const FALLBACK_SEASONS = [
+    { label: "Start",   sublabel: "autumn 2023",   singles: 7.9503, doubles: 7.7319, matches: null },
+    { label: "2023–24", sublabel: "end of season", singles: 7.2127, doubles: 7.9454, matches: 37 },
+    { label: "2024–25", sublabel: "end of season", singles: 7.2391, doubles: 7.0664, matches: 46 },
+    { label: "2025–26", sublabel: "now",           singles: 6.2126, doubles: 6.5470, matches: 51 },
   ];
 
-  const BASELINE = 8.5;   // bottom of the chart (a weaker rating)
-  const BEST = 6.0;       // top of the chart (a stronger rating)
+  let SEASONS = FALLBACK_SEASONS;
+
+  let BASELINE = 8.5;   // bottom of the chart (a weaker rating)
+  let BEST = 6.0;       // top of the chart (a stronger rating)
+
+  // Widens the scale if a rating falls outside 6.0–8.5, in steps of 0.5
+  function fitScale() {
+    const ratings = SEASONS.flatMap((season) => [season.singles, season.doubles]);
+    BEST = Math.min(6.0, Math.floor(Math.min(...ratings) * 2) / 2);
+    BASELINE = Math.max(8.5, Math.ceil(Math.max(...ratings) * 2) / 2);
+  }
 
   const COLOURS = { singles: "#d7f24a", doubles: "#e8dcc4" };
+
+  // Loads the Excel reader only when the chart needs it
+  function loadExcelReader() {
+    if (window.XLSX) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = EXCEL_READER;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("Could not load the Excel reader"));
+      document.head.appendChild(script);
+    });
+  }
+
+  // Reads the "Ratings" sheet. Columns: Season, Note, Singles, Doubles, Matches
+  async function loadSeasons() {
+    await loadExcelReader();
+    const response = await fetch(EXCEL_FILE, { cache: "no-cache" });
+    if (!response.ok) throw new Error("Excel file answered " + response.status);
+
+    const workbook = window.XLSX.read(await response.arrayBuffer(), { type: "array" });
+    const sheet = workbook.Sheets[SHEET_NAME];
+    if (!sheet) throw new Error(`No sheet called "${SHEET_NAME}"`);
+
+    const toNumber = (value) => Number(String(value).replace(",", "."));   // accepts 6,2126 too
+    const seasons = window.XLSX.utils.sheet_to_json(sheet)
+      .filter((row) => row.Season !== undefined && row.Singles !== undefined && row.Doubles !== undefined)
+      .map((row) => ({
+        label: String(row.Season),
+        sublabel: row.Note === undefined ? "" : String(row.Note),
+        singles: toNumber(row.Singles),
+        doubles: toNumber(row.Doubles),
+        matches: row.Matches === undefined || row.Matches === "" ? null : toNumber(row.Matches),
+      }))
+      .filter((season) => Number.isFinite(season.singles) && Number.isFinite(season.doubles));
+
+    if (seasons.length === 0) throw new Error("The Ratings sheet has no complete rows");
+    return seasons;
+  }
+
+  // Fills the headline and the four figures above the chart
+  function updateFigures() {
+    const first = SEASONS[0];
+    const last = SEASONS[SEASONS.length - 1];
+    const gain = first.singles - last.singles;
+    const matches = SEASONS.reduce((sum, season) => sum + (season.matches || 0), 0);
+    const setText = (id, text) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = text;
+    };
+
+    const NUMBER_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+    const seasonCount = NUMBER_WORDS[SEASONS.length - 1] || String(SEASONS.length - 1);
+    setText("rating-title", `${seasonCount} seasons: singles rating from ${first.singles.toFixed(2)} to ${last.singles.toFixed(2)}`);
+    setText("rating-singles", last.singles.toFixed(4));
+    setText("rating-doubles", last.doubles.toFixed(4));
+    setText("rating-gain", Math.abs(gain).toFixed(2));
+    setText("rating-gain-label", `Points ${gain >= 0 ? "better" : "worse"} in singles since ${first.sublabel || first.label}`);
+    setText("rating-matches", String(matches));
+  }
 
 
   /* ------------------------------------------------------------------------
@@ -138,6 +213,18 @@
 
   const resizeWatcher = new ResizeObserver(draw);
   resizeWatcher.observe(svg);
-  draw();
+  draw();   // first draw with the fallback numbers, so the chart is never empty
+
+  loadSeasons()
+    .then((seasons) => {
+      SEASONS = seasons;
+      fitScale();
+      updateFigures();
+      lastWidth = 0;   // force a redraw with the Excel numbers
+      draw();
+    })
+    .catch((error) => {
+      console.warn("Using built-in ratings:", error.message);
+    });
 
 })();

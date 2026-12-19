@@ -193,7 +193,7 @@
             <div><b id="stat-body">–</b><span>Body</span></div>
             <div><b id="stat-t">–</b><span>Down the T</span></div>
           </div>
-          <p class="note"> Wide, body and T are shares of serves in.</p>
+          <p class="note">Sample data for the draft. Wide, body and T are shares of serves in. Replace it with your own match tracking.</p>
         </article>
 
         <article class="panel">
@@ -203,23 +203,25 @@
           <p class="note">Placeholder skills and levels. Tell me yours and I will set them.</p>
         </article>
 
-        <!-- KNLTB rating: chart drawn by assets/js/rating-chart.js -->
+        <!-- KNLTB rating: numbers come from the Excel file data/knltb-ratings.xlsx,
+             loaded and drawn by assets/js/rating-chart.js. The numbers below
+             are only shown until the file has loaded. -->
         <article class="panel rating-panel">
           <div class="rating-head">
             <div>
-              <h3>Three seasons: singles rating from 7.95 to 6.21</h3>
+              <h3 id="rating-title">Three seasons: singles rating from 7.95 to 6.21</h3>
               <p>My official KNLTB rating at the end of each season. In Dutch tennis a lower rating means a stronger player, so the chart is flipped: bigger bars mean better tennis.</p>
             </div>
             <div class="rating-figures">
-              <div><b>6.2126</b><span>Singles rating now</span></div>
-              <div><b>6.5470</b><span>Doubles rating now</span></div>
-              <div><b>1.74</b><span>Points better in singles since 2023</span></div>
-              <div><b>134</b><span>Rated matches in three seasons</span></div>
+              <div><b id="rating-singles">6.2126</b><span>Singles rating now</span></div>
+              <div><b id="rating-doubles">6.5470</b><span>Doubles rating now</span></div>
+              <div><b id="rating-gain">1.74</b><span id="rating-gain-label">Points better in singles since 2023</span></div>
+              <div><b id="rating-matches">134</b><span>Rated matches in these seasons</span></div>
             </div>
           </div>
-          <svg id="rating-chart" role="img" aria-label="Bar chart of my KNLTB rating at the end of each season. Singles: 7.95 at the start, 7.21 after 2023-24, 7.24 after 2024-25, 6.21 after 2025-26. Doubles: 7.73 at the start, 7.95, 7.07, 6.55."></svg>
+          <svg id="rating-chart" role="img" aria-label="Bar chart of my KNLTB singles and doubles rating per season"></svg>
           <div class="legend"><span>Singles</span><span class="doubles">Doubles</span></div>
-          <p class="note">Source: KNLTB player profile (profiel.knltb.nl), December 2026.</p>
+          <p class="note">Source: KNLTB player profile (profiel.knltb.nl), kept in my ratings spreadsheet.</p>
         </article>
 
       </div>
