@@ -4,8 +4,8 @@
    at the start of 2023-24 and at the end of each of the three seasons since.
 
    KNLTB ratings run from 9 (beginner) to 1 (top player): LOWER IS BETTER.
-   So the bars grow upwards from a weak rating (BASELINE) towards a strong
-   one: a taller bar means a better player.
+   So bars grow from a weak rating (BASELINE) towards a strong one:
+   a bigger bar means a better player.
 
    Source: profiel.knltb.nl > Wedstrijdgeschiedenis, read December 2026.
    To update after a new season, add a line to SEASONS.
@@ -33,24 +33,26 @@
   /* ------------------------------------------------------------------------
      2. DRAWING
      Redrawn at the real width of the page so text stays readable everywhere.
+     Wide screens get upright bars; phones get sideways bars, so every
+     label has room and nothing overlaps.
      ------------------------------------------------------------------------ */
   const svg = document.getElementById("rating-chart");
   if (!svg) return;
 
-  function draw() {
-    const width = svg.clientWidth;
-    const height = svg.clientHeight;
-    if (!width) return;
+  const PHONE_WIDTH = 560;   // below this chart width, bars go sideways
 
+  // Turns a rating into "how far along the bar goes", 0 (BASELINE) to 1 (BEST)
+  const strength = (rating) => (BASELINE - rating) / (BASELINE - BEST);
+
+  // Upright bars: one group of two bars per season
+  function drawUpright(width) {
+    const height = 320;
     const margin = { top: 24, right: 8, bottom: 56, left: 40 };
     const plotWidth = width - margin.left - margin.right;
     const plotHeight = height - margin.top - margin.bottom;
     const floor = margin.top + plotHeight;
+    const yOf = (rating) => floor - strength(rating) * plotHeight;
 
-    // rating -> vertical position (better rating = higher up)
-    const yOf = (rating) => margin.top + ((rating - BEST) / (BASELINE - BEST)) * plotHeight;
-
-    // gridlines every 0.5 rating point
     let grid = "";
     for (let rating = BEST; rating <= BASELINE + 0.001; rating += 0.5) {
       const y = yOf(rating);
@@ -59,7 +61,6 @@
         <text x="${margin.left - 8}" y="${y + 4}" text-anchor="end">${rating.toFixed(1)}</text>`;
     }
 
-    // one group of two bars (singles, doubles) per season
     const slot = plotWidth / SEASONS.length;
     const barWidth = Math.min(44, slot * 0.3);
     const gap = 6;
@@ -76,18 +77,63 @@
 
     const groups = SEASONS.map((season, index) => {
       const centre = margin.left + slot * (index + 0.5);
-      const singlesX = centre - barWidth - gap / 2;
-      const doublesX = centre + gap / 2;
-      const matches = season.matches ? `${season.matches} matches` : season.sublabel;
       return `
-        ${bar(singlesX, season.singles, COLOURS.singles, index * 0.15)}
-        ${bar(doublesX, season.doubles, COLOURS.doubles, index * 0.15 + 0.08)}
+        ${bar(centre - barWidth - gap / 2, season.singles, COLOURS.singles, index * 0.15)}
+        ${bar(centre + gap / 2, season.doubles, COLOURS.doubles, index * 0.15 + 0.08)}
         <text class="year" x="${centre}" y="${height - 28}" text-anchor="middle">${season.label}</text>
-        <text class="matches" x="${centre}" y="${height - 8}" text-anchor="middle">${matches}</text>`;
+        <text class="matches" x="${centre}" y="${height - 8}" text-anchor="middle">${matchesText(season)}</text>`;
     }).join("");
 
-    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-    svg.innerHTML = grid + groups;
+    return { height, content: grid + groups };
+  }
+
+  // Sideways bars for phones: one row per season, label on top, two bars below
+  function drawSideways(width) {
+    const labelHeight = 24;
+    const barHeight = 18;
+    const barGap = 6;
+    const rowGap = 22;
+    const valueRoom = 44;   // space right of the longest bar for its number
+    const rowHeight = labelHeight + barHeight * 2 + barGap + rowGap;
+    const height = SEASONS.length * rowHeight;
+    const maxLength = width - valueRoom;
+
+    const bar = (y, rating, colour, delay) => {
+      const length = Math.max(4, strength(rating) * maxLength);
+      return `
+        <rect x="0" y="${y}" width="${length}" height="${barHeight}" rx="5" fill="${colour}">
+          <animate attributeName="width" from="0" to="${length}" dur="0.8s" begin="${delay}s" fill="freeze"/>
+        </rect>
+        <text class="value" x="${length + 8}" y="${y + barHeight - 4}">${rating.toFixed(2)}</text>`;
+    };
+
+    const rows = SEASONS.map((season, index) => {
+      const top = index * rowHeight;
+      return `
+        <text class="year" x="0" y="${top + 16}">${season.label}</text>
+        <text class="matches" x="${width}" y="${top + 16}" text-anchor="end">${matchesText(season)}</text>
+        ${bar(top + labelHeight, season.singles, COLOURS.singles, index * 0.12)}
+        ${bar(top + labelHeight + barHeight + barGap, season.doubles, COLOURS.doubles, index * 0.12 + 0.06)}`;
+    }).join("");
+
+    return { height, content: rows };
+  }
+
+  function matchesText(season) {
+    return season.matches ? `${season.matches} matches` : season.sublabel;
+  }
+
+  let lastWidth = 0;
+
+  function draw() {
+    const width = Math.round(svg.getBoundingClientRect().width);
+    if (!width || width === lastWidth) return;   // only redraw when the width really changed
+    lastWidth = width;
+
+    const chart = width < PHONE_WIDTH ? drawSideways(width) : drawUpright(width);
+    svg.style.height = chart.height + "px";
+    svg.setAttribute("viewBox", `0 0 ${width} ${chart.height}`);
+    svg.innerHTML = chart.content;
   }
 
   const resizeWatcher = new ResizeObserver(draw);
