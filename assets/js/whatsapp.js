@@ -16,7 +16,7 @@
   /* ------------------------------------------------------------------------
      SETTINGS
      Your mobile number in international format, digits only:
-     no +, no spaces, no leading 0. Example: 06 12 34 56 78 becomes "31612345678".
+     "31612345678" is best; a Dutch "0612345678" also works (it is turned into 316...).
      ------------------------------------------------------------------------ */
   const WHATSAPP_NUMBER = "0614589090";
 
@@ -25,7 +25,11 @@
      LINKS
      ------------------------------------------------------------------------ */
   const buttons = document.querySelectorAll("[data-whatsapp]");
-  const number = WHATSAPP_NUMBER.replace(/\D/g, "");
+  // Digits only. A Dutch number written as 06... becomes 316... (what WhatsApp needs)
+  const number = WHATSAPP_NUMBER
+    .replace(/\D/g, "")
+    .replace(/^00/, "")
+    .replace(/^0/, "31");
 
   if (!number) {
     console.info("WhatsApp buttons are hidden: set WHATSAPP_NUMBER in assets/js/whatsapp.js");
