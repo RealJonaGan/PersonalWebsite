@@ -28,12 +28,18 @@ Plain HTML, CSS and JavaScript. No build step.
 
 ## Change text or add a language
 
-All words are in `assets/js/translations.js`, one block for English (`en`) and one for Dutch (`nl`).
+All words are in `assets/js/translations.js`. Every text has its English and Dutch line right next to each other:
+
+    "nav.about": {
+      en: "About",
+      nl: "Over mij",
+    },
+
 Elements in `index.html` point to a text with `data-i18n="key"`.
 
-- Change a text: edit it in both blocks.
-- New text: add the same key to both blocks, then add `data-i18n="key"` to the element.
-- New language: add it to `LANGUAGES`, copy the `en` block and translate it, add a flag SVG in `assets/img/flags/`.
+- Change a text: edit its `en` and `nl` lines.
+- New text: add a key with an `en` and an `nl` line, then add `data-i18n="key"` to the element.
+- New language: add it to `LANGUAGES`, add a flag SVG in `assets/img/flags/`, and add a line for it under each key.
 
 Visitors with a Dutch browser get Dutch automatically; their own pick in the dropdown is remembered.
 A link with `?lang=nl` or `?lang=en` opens the page in that language.

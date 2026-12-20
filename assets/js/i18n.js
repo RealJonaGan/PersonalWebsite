@@ -32,9 +32,11 @@
   /* ------------------------------------------------------------------------
      1. LOOKING UP A TEXT
      ------------------------------------------------------------------------ */
+  // Each key in translations.js holds one line per language: { en: "...", nl: "..." }
   function t(key, values) {
-    let text = TEXTS[current][key];
-    if (text === undefined) text = TEXTS[window.DEFAULT_LANGUAGE][key];   // fall back to English
+    const entry = TEXTS[key];
+    let text = entry && entry[current];
+    if (text === undefined && entry) text = entry[window.DEFAULT_LANGUAGE];   // fall back to English
     if (text === undefined) {
       console.warn(`No translation for "${key}"`);
       return key;
