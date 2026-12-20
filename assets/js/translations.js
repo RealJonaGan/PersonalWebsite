@@ -97,7 +97,7 @@ window.TRANSLATIONS = {
     // Product owner skills (the levels are in assets/js/sections.js)
     "po.title": "What I bring as a product owner",
     "po.text": "Turning business goals into a clear backlog, and shipping value in short, measurable sprints with Scrum and DevOps teams.",
-    "po.note": "Placeholder skills and levels. Tell me yours and I will set them.",
+    //"po.note": "Placeholder skills and levels. Tell me yours and I will set them.",
     "skill.ownership": "Product ownership",
     "skill.backlog": "Backlog and priorities",
     "skill.scrum": "Scrum",
@@ -217,7 +217,7 @@ window.TRANSLATIONS = {
 
     "po.title": "Wat ik meebreng als product owner",
     "po.text": "Bedrijfsdoelen vertalen naar een heldere backlog, en waarde opleveren in korte, meetbare sprints met Scrum- en DevOps-teams.",
-    "po.note": "Voorbeeldvaardigheden en niveaus. Geef de jouwe door, dan pas ik ze aan.",
+    //"po.note": "Voorbeeldvaardigheden en niveaus. Geef de jouwe door, dan pas ik ze aan.",
     "skill.ownership": "Product ownership",
     "skill.backlog": "Backlog en prioriteiten",
     "skill.scrum": "Scrum",
