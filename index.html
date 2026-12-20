@@ -13,6 +13,11 @@
        6. Contact
        7. Footer with "Cookie settings"                -> assets/js/consent.js
      The look comes from assets/css/style.css.
+
+     TEXT AND LANGUAGES: every text on this page is in assets/js/translations.js,
+     in English and Dutch. Elements point to it with data-i18n="key".
+     The English text below is only a fallback; change text in translations.js.
+     The language dropdown is run by assets/js/i18n.js.
      ========================================================================== -->
 
 <head>
@@ -36,6 +41,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Jonathan Gan with Rafael Nadal">
   <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="nl_NL">
   <meta property="profile:first_name" content="Jonathan">
   <meta property="profile:last_name" content="Gan">
   <meta name="twitter:card" content="summary_large_image">
@@ -78,12 +84,16 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#"><span class="brand-dot"></span>Jonathan Gan</a>
-      <nav aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#passions">Tennis × Data</a>
-        <a href="#work">Work</a>
-        <a class="keep-on-mobile" href="#contact">Contact</a>
-      </nav>
+      <div class="header-right">
+        <nav aria-label="Main" data-i18n-attr="aria-label: nav.label">
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#passions" data-i18n="nav.passions">Tennis × Data</a>
+          <a href="#work" data-i18n="nav.work">Work</a>
+          <a class="keep-on-mobile" href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+        <!-- Language dropdown with flags, built by assets/js/i18n.js -->
+        <div class="lang-switch" data-lang-switch></div>
+      </div>
     </div>
   </header>
 
@@ -92,66 +102,66 @@
        2. HERO
        The <canvas> is filled with the 3D scene by assets/js/hero-3d.js.
        ====================================================================== -->
-  <section class="hero" aria-label="Introduction">
+  <section class="hero" aria-label="Introduction" data-i18n-attr="aria-label: hero.label">
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
 
     <div class="wrap">
       <div class="hero-text">
         <div class="tags">
-          <span>Data analytics</span>
-          <span>Digital</span>
-          <span>Tennis</span>
-          <span>Amsterdam</span>
+          <span data-i18n="hero.tag.data">Data analytics</span>
+          <span data-i18n="hero.tag.digital">Digital</span>
+          <span data-i18n="hero.tag.tennis">Tennis</span>
+          <span data-i18n="hero.tag.city">Amsterdam</span>
         </div>
 
         <h1>Jonathan Gan</h1>
-        <p class="hero-lead">
+        <p class="hero-lead" data-i18n="hero.lead">
           I turn data into decisions, and I bring the same energy to the court.
           Curious, fast-moving and always building something new.
         </p>
 
         <div class="buttons">
-          <a class="btn primary" href="https://www.linkedin.com/in/jonathan-gan/" target="_blank" rel="noopener" data-track="linkedin">Connect on LinkedIn</a>
-          <a class="btn" href="#passions">See what drives me</a>
+          <a class="btn primary" href="https://www.linkedin.com/in/jonathan-gan/" target="_blank" rel="noopener" data-track="linkedin" data-i18n="hero.linkedin">Connect on LinkedIn</a>
+          <a class="btn" href="#passions" data-i18n="hero.passions">See what drives me</a>
         </div>
       </div>
     </div>
 
-    <div class="scroll-cue">Scroll</div>
+    <div class="scroll-cue" data-i18n="hero.scroll">Scroll</div>
   </section>
 
 
   <!-- ======================================================================
        3. ABOUT
        Photo: assets/img/jonathan-nadal.jpg (colour-graded to match the site).
-       TODO: replace the bio with your own.
        ====================================================================== -->
   <section class="band about" id="about">
     <div class="wrap">
 
       <figure class="photo">
         <img src="assets/img/jonathan-nadal.jpg" width="960" height="1200"
-             alt="Jonathan smiling with a thumbs up next to Rafael Nadal">
-        <figcaption>With Rafa Nadal, one of my tennis heroes</figcaption>
+             alt="Jonathan smiling with a thumbs up next to Rafael Nadal"
+             data-i18n-attr="alt: about.photoAlt">
+        <figcaption data-i18n="about.caption">With Rafa Nadal, one of my tennis heroes</figcaption>
       </figure>
 
       <div>
-        <h2>Analytical mind, competitive heart</h2>
-        <p>
+        <h2 data-i18n="about.title">Analytical mind, competitive heart</h2>
+        <p data-i18n-html="about.bio1Html">
           <strong>Facts are non negotiable and we must face them honestly</strong>
           I work where data meets the digital world: building dashboards, finding the signal
           in messy numbers and turning it into something people act on. Off the screen you will
           find me on a tennis court, working on my serve and keeping score of everything. That is the evidence based approach and path to improvements!
         </p>
-        <p>
+        <p data-i18n="about.bio2">
           I like ideas that move quickly from a sketch to something real, and I like teams that
           are honest about what the numbers say.
         </p>
 
         <div class="facts">
-          <div><b>Data</b><span>Your role and company</span></div>
-          <div><b>Digital</b><span>Tools you use most</span></div>
-          <div><b>Tennis</b><span>Your club or level</span></div>
+          <div><b data-i18n="about.fact.data">Data</b><span data-i18n="about.fact.dataText">Your role and company</span></div>
+          <div><b data-i18n="about.fact.digital">Digital</b><span data-i18n="about.fact.digitalText">Tools you use most</span></div>
+          <div><b data-i18n="about.fact.tennis">Tennis</b><span data-i18n="about.fact.tennisText">Your club or level</span></div>
         </div>
       </div>
 
@@ -168,39 +178,39 @@
     <div class="wrap">
 
       <div class="section-head">
-        <h2>Two passions, one way of thinking</h2>
-        <p>Tennis is a game of patterns, angles and small margins. So is analytics. Here is how they meet.</p>
+        <h2 data-i18n="passions.title">Two passions, one way of thinking</h2>
+        <p data-i18n="passions.lead">Tennis is a game of patterns, angles and small margins. So is analytics. Here is how they meet.</p>
       </div>
 
       <div class="panels">
 
         <article class="panel">
-          <h3>Where my serves land</h3>
-          <p>Every serve is a data point. Tracking where it lands shows what works under pressure.</p>
+          <h3 data-i18n="serve.title">Where my serves land</h3>
+          <p data-i18n="serve.text">Every serve is a data point. Tracking where it lands shows what works under pressure.</p>
 
-          <div class="switch" role="group" aria-label="Which serve">
-            <button type="button" data-serve="first" aria-pressed="true">First serve</button>
-            <button type="button" data-serve="second" aria-pressed="false">Second serve</button>
+          <div class="switch" role="group" aria-label="Which serve" data-i18n-attr="aria-label: serve.which">
+            <button type="button" data-serve="first" aria-pressed="true" data-i18n="serve.first">First serve</button>
+            <button type="button" data-serve="second" aria-pressed="false" data-i18n="serve.second">Second serve</button>
           </div>
 
-          <svg id="serve-chart" role="img" aria-label="Tennis court seen from above, with the landing spot of each serve in the service box across the net"></svg>
+          <svg id="serve-chart" role="img" aria-label="Tennis court seen from above, with the landing spot of each serve in the service box across the net" data-i18n-attr="aria-label: serve.chartLabel"></svg>
 
-          <div class="legend"><span>In</span><span class="out">Fault</span></div>
+          <div class="legend"><span data-i18n="serve.in">In</span><span class="out" data-i18n="serve.fault">Fault</span></div>
 
           <div class="kpis">
-            <div><b id="stat-in">–</b><span>Serves in</span></div>
-            <div><b id="stat-wide">–</b><span>Wide</span></div>
-            <div><b id="stat-body">–</b><span>Body</span></div>
-            <div><b id="stat-t">–</b><span>Down the T</span></div>
+            <div><b id="stat-in">–</b><span data-i18n="serve.statIn">Serves in</span></div>
+            <div><b id="stat-wide">–</b><span data-i18n="serve.statWide">Wide</span></div>
+            <div><b id="stat-body">–</b><span data-i18n="serve.statBody">Body</span></div>
+            <div><b id="stat-t">–</b><span data-i18n="serve.statT">Down the T</span></div>
           </div>
-          <p class="note"> Wide, body and T are shares of serves in.</p>
+          <p class="note" data-i18n="serve.note">Wide, body and T are shares of serves in.</p>
         </article>
 
         <article class="panel">
-          <h3>What I bring as a product owner</h3>
-          <p>Turning business goals into a clear backlog, and shipping value in short, measurable sprints with Scrum and DevOps teams.</p>
+          <h3 data-i18n="po.title">What I bring as a product owner</h3>
+          <p data-i18n="po.text">Turning business goals into a clear backlog, and shipping value in short, measurable sprints with Scrum and DevOps teams.</p>
           <div class="skills" id="skills"></div>
-          <p class="note">Placeholder skills and levels. Tell me yours and I will set them.</p>
+          <p class="note" data-i18n="po.note">Placeholder skills and levels. Tell me yours and I will set them.</p>
         </article>
 
         <!-- KNLTB rating: numbers come from the Excel file data/knltb-ratings.xlsx,
@@ -210,18 +220,18 @@
           <div class="rating-head">
             <div>
               <h3 id="rating-title">Three seasons: singles rating from 7.95 to 6.21</h3>
-              <p>My official KNLTB rating at the end of each season. In Dutch tennis a lower rating means a stronger player, so the chart is flipped: bigger bars mean better tennis.</p>
+              <p data-i18n="rating.text">My official KNLTB rating at the end of each season. In Dutch tennis a lower rating means a stronger player, so the chart is flipped: bigger bars mean better tennis.</p>
             </div>
             <div class="rating-figures">
-              <div><b id="rating-singles">6.2126</b><span>Singles rating now</span></div>
-              <div><b id="rating-doubles">6.5470</b><span>Doubles rating now</span></div>
+              <div><b id="rating-singles">6.2126</b><span data-i18n="rating.singlesNow">Singles rating now</span></div>
+              <div><b id="rating-doubles">6.5470</b><span data-i18n="rating.doublesNow">Doubles rating now</span></div>
               <div><b id="rating-gain">1.74</b><span id="rating-gain-label">Points better in singles since 2023</span></div>
-              <div><b id="rating-matches">134</b><span>Rated matches in these seasons</span></div>
+              <div><b id="rating-matches">134</b><span data-i18n="rating.matchesTotal">Rated matches in these seasons</span></div>
             </div>
           </div>
-          <svg id="rating-chart" role="img" aria-label="Bar chart of my KNLTB singles and doubles rating per season"></svg>
-          <div class="legend"><span>Singles</span><span class="doubles">Doubles</span></div>
-          <p class="note">Source: KNLTB player profile (profiel.knltb.nl), kept in my ratings spreadsheet.</p>
+          <svg id="rating-chart" role="img" aria-label="Bar chart of my KNLTB singles and doubles rating per season" data-i18n-attr="aria-label: rating.chartLabel"></svg>
+          <div class="legend"><span data-i18n="rating.singles">Singles</span><span class="doubles" data-i18n="rating.doubles">Doubles</span></div>
+          <p class="note" data-i18n="rating.source">Source: KNLTB player profile (profiel.knltb.nl), kept in my ratings spreadsheet.</p>
         </article>
 
       </div>
@@ -234,7 +244,7 @@
        ====================================================================== -->
   <section class="band" id="work">
     <div class="wrap">
-      <h2>Selected work</h2>
+      <h2 data-i18n="work.title">Selected work</h2>
       <div class="cards" id="project-cards"></div>
     </div>
   </section>
@@ -255,11 +265,12 @@
     </svg>
 
     <div class="wrap">
-      <h2>Let's build something, or play a set</h2>
-      <p>Open to conversations about data, digital projects and a good hit on the court.</p>
+      <h2 data-i18n="contact.title">Let's build something, or play a set</h2>
+      <p data-i18n="contact.text">Open to conversations about data, digital projects and a good hit on the court.</p>
       <div class="buttons">
-        <a class="btn primary" href="https://www.linkedin.com/in/jonathan-gan/" target="_blank" rel="noopener" data-track="linkedin">LinkedIn</a>
-        <a class="btn" href="https://www.instagram.com/tennis.amateur/" target="_blank" rel="noopener" data-track="instagram">Instagram @tennis.amateur</a>
+        <a class="btn primary" href="https://www.linkedin.com/in/jonathan-gan/" target="_blank" rel="noopener" data-track="linkedin" data-i18n="contact.linkedin">LinkedIn</a>
+        <a class="btn" href="https://www.instagram.com/tennis.amateur/" target="_blank" rel="noopener" data-track="instagram" data-i18n="contact.instagram">Instagram @tennis.amateur</a>
+        <a class="btn whatsapp" href="#" target="_blank" rel="noopener" data-whatsapp data-track="whatsapp" hidden><span data-i18n="contact.whatsapp">WhatsApp</span></a>
       </div>
     </div>
   </section>
@@ -272,16 +283,28 @@
     <div class="wrap">
       <span>© <span id="year"></span> Jonathan Gan</span>
       <span>
-        <a href="privacy.html">Privacy</a>
-        <button type="button" data-consent-open>Cookie settings</button>
+        <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
+        <button type="button" data-consent-open data-i18n="footer.cookies">Cookie settings</button>
       </span>
     </div>
   </footer>
 
 
+  <!-- Floating WhatsApp button. Hidden until your number is set in assets/js/whatsapp.js -->
+  <a class="whatsapp-float" href="#" target="_blank" rel="noopener" data-whatsapp data-track="whatsapp" hidden
+     aria-label="Chat with me on WhatsApp" data-i18n-attr="aria-label: whatsapp.label; title: whatsapp.label">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </a>
+
+
   <!-- ======================================================================
        SCRIPTS
        ====================================================================== -->
+  <!-- Texts in English and Dutch, then the language switch. Load these first:
+       the scripts below use them. -->
+  <script src="assets/js/translations.js"></script>
+  <script src="assets/js/i18n.js"></script>
+
   <!-- Cookie banner + Google Analytics (only after Accept) -->
   <script src="assets/js/consent.js"></script>
 
@@ -293,6 +316,9 @@
 
   <!-- KNLTB rating bar chart -->
   <script src="assets/js/rating-chart.js"></script>
+
+  <!-- WhatsApp buttons (set your number in this file) -->
+  <script src="assets/js/whatsapp.js"></script>
 
   <!-- three.js 3D library, then the hero scene that uses it -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

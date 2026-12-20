@@ -12,6 +12,10 @@ Plain HTML, CSS and JavaScript. No build step.
 | `CNAME` | Tells GitHub Pages to serve the site on jonathan-gan.com |
 | `robots.txt`, `sitemap.xml` | Help Google find and index the pages |
 | `assets/css/style.css` | Colours, fonts and layout |
+| `assets/js/translations.js` | **All texts, in English and Dutch.** Change or translate words here only |
+| `assets/js/i18n.js` | Language dropdown with flags, and puts the texts on the page |
+| `assets/img/flags/` | Flags for the language dropdown |
+| `assets/js/whatsapp.js` | WhatsApp buttons: set your number at the top (hidden until set) |
 | `assets/js/consent.js` | Cookie banner and Google Analytics (G-KEDYZ91RNH, only after Accept) |
 | `assets/js/sections.js` | Skill bars and project cards: edit the lists at the top |
 | `assets/js/serve-chart.js` | Serve chart on a real tennis court |
@@ -21,6 +25,18 @@ Plain HTML, CSS and JavaScript. No build step.
 | `assets/img/jonathan-nadal.jpg` | Portrait photo |
 | `assets/img/og-image.jpg` | Preview image when the link is shared (LinkedIn, WhatsApp) |
 | `assets/img/favicon.svg` | Tab and Google results icon |
+
+## Change text or add a language
+
+All words are in `assets/js/translations.js`, one block for English (`en`) and one for Dutch (`nl`).
+Elements in `index.html` point to a text with `data-i18n="key"`.
+
+- Change a text: edit it in both blocks.
+- New text: add the same key to both blocks, then add `data-i18n="key"` to the element.
+- New language: add it to `LANGUAGES`, copy the `en` block and translate it, add a flag SVG in `assets/img/flags/`.
+
+Visitors with a Dutch browser get Dutch automatically; their own pick in the dropdown is remembered.
+A link with `?lang=nl` or `?lang=en` opens the page in that language.
 
 ## Run it locally
 

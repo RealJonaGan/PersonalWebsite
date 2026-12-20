@@ -6,6 +6,8 @@
      3. Skill bars        (edit the SKILLS list)
      4. Project cards     (edit the PROJECTS list)
      5. 3D tilt on the project cards
+   The words (skill names, card titles and texts) are in
+   assets/js/translations.js; this file only holds levels, icons and tools.
    ========================================================================== */
 (function () {
 
@@ -28,50 +30,41 @@
 
 
   /* ------------------------------------------------------------------------
-     3. SKILL BARS: name and level from 0 to 100 (placeholders for now)
+     3. SKILL BARS: level from 0 to 100 (placeholders for now)
+     key: the skill name in assets/js/translations.js
      ------------------------------------------------------------------------ */
   const SKILLS = [
-    { name: "Product ownership",       level: 90 },
-    { name: "Backlog and priorities",  level: 88 },
-    { name: "Scrum",                   level: 92 },
-    { name: "DevOps and CI/CD",        level: 80 },
-    { name: "Stakeholders",            level: 86 },
-    { name: "Data-driven decisions",   level: 90 },
+    { key: "skill.ownership",     level: 90 },
+    { key: "skill.backlog",       level: 88 },
+    { key: "skill.scrum",         level: 92 },
+    { key: "skill.devops",        level: 80 },
+    { key: "skill.stakeholders",  level: 86 },
+    { key: "skill.data",          level: 90 },
   ];
 
-  document.getElementById("skills").innerHTML = SKILLS.map((skill, index) => `
+  function renderSkills() {
+    document.getElementById("skills").innerHTML = SKILLS.map((skill, index) => `
     <div class="skill">
-      <span>${skill.name}</span>
+      <span>${i18n.t(skill.key)}</span>
       <div class="skill-track">
         <div class="skill-fill" style="width: ${skill.level}%; animation-delay: ${index * 0.12}s"></div>
       </div>
       <span class="skill-value">${skill.level}</span>
     </div>`).join("");
+  }
 
 
   /* ------------------------------------------------------------------------
      4. PROJECT CARDS (placeholders for now)
+     key:  the card's title and text in assets/js/translations.js
+           (project.<key>.title and project.<key>.text)
      icon: one of the drawings in ICONS below
+     tools: the chips under the card (the same in every language)
      ------------------------------------------------------------------------ */
   const PROJECTS = [
-    {
-      icon: "chart",
-      title: "Data project title",
-      text: "One line on the problem, what you built and the impact it had.",
-      tools: ["SQL", "Power BI"],
-    },
-    {
-      icon: "ball",
-      title: "Tennis analytics side project",
-      text: "For example a match tracker or a serve analysis built from your own sessions.",
-      tools: ["Python", "Video"],
-    },
-    {
-      icon: "web",
-      title: "Digital or web project",
-      text: "A site, campaign or tool you shipped, and what you learned.",
-      tools: ["AI", "Claude", "Vibe coding"],
-    },
+    { key: "data",    icon: "chart", tools: ["SQL", "Power BI"] },
+    { key: "tennis",  icon: "ball",  tools: ["Python", "Video"] },
+    { key: "digital", icon: "web",   tools: ["AI", "Claude", "Vibe coding"] },
   ];
 
   const ICONS = {
@@ -101,14 +94,17 @@
       </svg>`,
   };
 
-  document.getElementById("project-cards").innerHTML = PROJECTS.map((project) => `
+  function renderProjects() {
+    document.getElementById("project-cards").innerHTML = PROJECTS.map((project) => `
     <article class="card">
       <div class="card-art">${ICONS[project.icon]}</div>
-      <h3>${project.title}</h3>
-      <p>${project.text}</p>
+      <h3>${i18n.t(`project.${project.key}.title`)}</h3>
+      <p>${i18n.t(`project.${project.key}.text`)}</p>
       <div class="chips">${project.tools.map((tool) => `<span>${tool}</span>`).join("")}</div>
-      <small>Placeholder project</small>
+      <small>${i18n.t("work.placeholder")}</small>
     </article>`).join("");
+    addTilt();
+  }
 
 
   /* ------------------------------------------------------------------------
@@ -116,7 +112,8 @@
      ------------------------------------------------------------------------ */
   const MAX_TILT_DEGREES = 12;
 
-  if (!prefersLessMotion) {
+  function addTilt() {
+    if (prefersLessMotion) return;
     document.querySelectorAll(".card").forEach((card) => {
       card.addEventListener("pointermove", (event) => {
         const box = card.getBoundingClientRect();
@@ -129,5 +126,16 @@
       });
     });
   }
+
+
+  /* ------------------------------------------------------------------------
+     6. DRAW, AND DRAW AGAIN WHEN THE LANGUAGE CHANGES
+     ------------------------------------------------------------------------ */
+  renderSkills();
+  renderProjects();
+  i18n.onChange(() => {
+    renderSkills();
+    renderProjects();
+  });
 
 })();
