@@ -86,17 +86,16 @@
     banner.id = "consent-banner";
     banner.setAttribute("role", "region");
     banner.setAttribute("aria-labelledby", "consent-title");
+    // The texts come from assets/js/translations.js ("consent.*") and
+    // switch along when the visitor changes language.
     banner.innerHTML = `
-      <h2 id="consent-title">Your privacy</h2>
-      <p>
-        I would like to use analytics to understand how this site is used, so I can improve it.
-        Analytics stays off unless you accept. You can change your choice any time with
-        “Cookie settings” in the footer. <a href="privacy.html">Privacy policy</a>
-      </p>
+      <h2 id="consent-title" data-i18n="consent.title"></h2>
+      <p data-i18n-html="consent.textHtml"></p>
       <div class="consent-actions">
-        <button type="button" class="consent-btn" data-choice="decline">Decline</button>
-        <button type="button" class="consent-btn" data-choice="accept">Accept</button>
+        <button type="button" class="consent-btn" data-choice="decline" data-i18n="consent.decline"></button>
+        <button type="button" class="consent-btn" data-choice="accept" data-i18n="consent.accept"></button>
       </div>`;
+    window.i18n.apply(banner);
 
     banner.addEventListener("click", (event) => {
       const choice = event.target.getAttribute && event.target.getAttribute("data-choice");

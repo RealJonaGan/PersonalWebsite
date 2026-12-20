@@ -3,12 +3,12 @@
    The whole look of the site. Sections follow the page from top to bottom:
      1. Colours and fonts
      2. Basics (body, headings, links)
-     3. Header
+     3. Header (with the language dropdown)
      4. Hero (the 3D opening screen)
      5. About
      6. Tennis × Data
      7. Selected work (project cards)
-     8. Contact and footer
+     8. Contact and footer (and the WhatsApp button)
      9. Cookie banner
     10. Reduced motion
    ========================================================================== */
@@ -183,6 +183,100 @@ button { font: inherit; cursor: pointer; }
 /* On phones only "Contact" stays in the menu */
 @media (max-width: 720px) {
   .site-header nav a:not(.keep-on-mobile) { display: none; }
+}
+
+/* Menu and language switch side by side on the right */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+@media (max-width: 720px) {
+  .header-right { gap: 14px; }
+}
+
+/* Language dropdown (built by assets/js/i18n.js) */
+.lang-switch { position: relative; }
+.flag {
+  display: block;
+  width: 20px;
+  height: 14px;
+  border-radius: 3px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.lang-toggle:hover { background: rgb(255 255 255 / 0.14); }
+.lang-current {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lang-chevron {
+  width: 10px;
+  height: 7px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 0.2s;
+}
+.lang-toggle[aria-expanded="true"] .lang-chevron { rotate: 180deg; }
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 180px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 16px;
+  background: var(--pine-deep);
+  box-shadow: 0 20px 40px -16px rgb(0 0 0 / 0.6);
+  animation: menu-in 0.16s ease-out;
+}
+.lang-menu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font-size: 15px;
+  text-align: left;
+}
+.lang-menu button:hover,
+.lang-menu button:focus-visible { background: rgb(255 255 255 / 0.08); }
+.lang-menu button[aria-current="true"]::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--ball);
+}
+@keyframes menu-in {
+  from { opacity: 0; translate: 0 -4px; }
 }
 
 
@@ -692,6 +786,50 @@ button { font: inherit; cursor: pointer; }
   font-size: 14px;
   text-decoration: none;
 }
+
+
+/* Floating WhatsApp button, bottom right (assets/js/whatsapp.js) */
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;          /* WhatsApp green */
+  color: #fff;
+  box-shadow: 0 12px 28px -10px rgb(0 0 0 / 0.55), 0 0 0 0 rgb(37 211 102 / 0.5);
+  transition: transform 0.2s;
+  animation: whatsapp-pulse 2.8s ease-out 1.5s 3;   /* a few soft pulses to get noticed */
+}
+.whatsapp-float svg { width: 30px; height: 30px; }
+.whatsapp-float:hover { transform: scale(1.08); }
+@keyframes whatsapp-pulse {
+  70%  { box-shadow: 0 12px 28px -10px rgb(0 0 0 / 0.55), 0 0 0 16px rgb(37 211 102 / 0); }
+  100% { box-shadow: 0 12px 28px -10px rgb(0 0 0 / 0.55), 0 0 0 0 rgb(37 211 102 / 0); }
+}
+@media (max-width: 480px) {
+  .whatsapp-float { right: 14px; bottom: 14px; width: 52px; height: 52px; }
+}
+
+/* WhatsApp button in the Contact section */
+.btn.whatsapp {
+  border-color: #25d366;
+  gap: 8px;
+}
+.btn.whatsapp::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #25d366;
+}
+
+/* Anything marked hidden stays hidden, whatever its style says */
+[hidden] { display: none !important; }
 
 
 /* --------------------------------------------------------------------------

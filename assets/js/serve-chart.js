@@ -146,9 +146,9 @@
         ${line(left, top + LANE_WIDTH * 2, right, top + LANE_WIDTH * 2)}
       </g>
       <g class="lane-labels">
-        ${label(right - 0.3, top + LANE_WIDTH * 0.5 + 0.22, "T", "end")}
-        ${label(right - 0.3, top + LANE_WIDTH * 1.5 + 0.22, "Body", "end")}
-        ${label(right - 0.3, top + LANE_WIDTH * 2.5 + 0.22, "Wide", "end")}
+        ${label(right - 0.3, top + LANE_WIDTH * 0.5 + 0.22, i18n.t("court.t"), "end")}
+        ${label(right - 0.3, top + LANE_WIDTH * 1.5 + 0.22, i18n.t("court.body"), "end")}
+        ${label(right - 0.3, top + LANE_WIDTH * 2.5 + 0.22, i18n.t("court.wide"), "end")}
       </g>`;
   }
 
@@ -182,7 +182,10 @@
   const svg = document.getElementById("serve-chart");
   if (!svg) return;
 
+  let shown = "first";   // which serve is on screen
+
   function render(which) {
+    shown = which;
     const serves = SERVES[which];
 
     svg.setAttribute("viewBox", "-3 -2.2 29.8 15.4");
@@ -194,10 +197,10 @@
       ${drawServes(serves)}
       ${drawServer()}
       <g class="court-labels">
-        ${label(NET_X, -0.95, "Net")}
-        ${label(SERVER.x - 0.6, SERVER.y - 0.9, "Server", "end")}
-        ${label(SERVICE_LEFT, COURT.width + 1.2, "Service line", "middle", "minor")}
-        ${label(0, COURT.width + 1.2, "Baseline", "start", "minor")}
+        ${label(NET_X, -0.95, i18n.t("court.net"))}
+        ${label(SERVER.x - 0.6, SERVER.y - 0.9, i18n.t("court.server"), "end")}
+        ${label(SERVICE_LEFT, COURT.width + 1.2, i18n.t("court.serviceLine"), "middle", "minor")}
+        ${label(0, COURT.width + 1.2, i18n.t("court.baseline"), "start", "minor")}
       </g>`;
 
     // Numbers: share of serves in, and where the good ones went
@@ -221,5 +224,6 @@
   });
 
   render("first");
+  i18n.onChange(() => render(shown));   // court labels follow the language
 
 })();

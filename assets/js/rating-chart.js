@@ -83,6 +83,12 @@
     return seasons;
   }
 
+  // The Excel "Note" column in the current language (see "rating.notes")
+  function noteText(note) {
+    const notes = i18n.t("rating.notes");
+    return (notes && notes[note]) || note;
+  }
+
   // Fills the headline and the four figures above the chart
   function updateFigures() {
     const first = SEASONS[0];
@@ -94,13 +100,19 @@
       if (element) element.textContent = text;
     };
 
-    const NUMBER_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-    const seasonCount = NUMBER_WORDS[SEASONS.length - 1] || String(SEASONS.length - 1);
-    setText("rating-title", `${seasonCount} seasons: singles rating from ${first.singles.toFixed(2)} to ${last.singles.toFixed(2)}`);
+    const numberWords = i18n.t("rating.numberWords");
+    const seasonCount = numberWords[SEASONS.length - 1] || String(SEASONS.length - 1);
+    setText("rating-title", i18n.t("rating.title", {
+      count: seasonCount,
+      from: first.singles.toFixed(2),
+      to: last.singles.toFixed(2),
+    }));
     setText("rating-singles", last.singles.toFixed(4));
     setText("rating-doubles", last.doubles.toFixed(4));
     setText("rating-gain", Math.abs(gain).toFixed(2));
-    setText("rating-gain-label", `Points ${gain >= 0 ? "better" : "worse"} in singles since ${first.sublabel || first.label}`);
+    setText("rating-gain-label", i18n.t(gain >= 0 ? "rating.gainBetter" : "rating.gainWorse", {
+      since: noteText(first.sublabel || first.label),
+    }));
     setText("rating-matches", String(matches));
   }
 
@@ -195,7 +207,7 @@
   }
 
   function matchesText(season) {
-    return season.matches ? `${season.matches} matches` : season.sublabel;
+    return season.matches ? i18n.t("rating.matches", { count: season.matches }) : noteText(season.sublabel);
   }
 
   let lastWidth = 0;
@@ -213,7 +225,15 @@
 
   const resizeWatcher = new ResizeObserver(draw);
   resizeWatcher.observe(svg);
+  updateFigures();
   draw();   // first draw with the fallback numbers, so the chart is never empty
+
+  // New language: new headline, labels and "matches" texts
+  i18n.onChange(() => {
+    updateFigures();
+    lastWidth = 0;
+    draw();
+  });
 
   loadSeasons()
     .then((seasons) => {
