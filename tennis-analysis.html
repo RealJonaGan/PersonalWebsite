@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-meta="analysis.meta">
+
+<!-- ==========================================================================
+     TENNIS ANALYSIS SESSION (tennis-analysis.html)
+     The service page for Tennis × Data. Page order, top to bottom:
+       1. Header with menu (same as the home page)
+       2. Opening: what it is, price, booking button,
+          and an example rally on a tennis court    -> assets/js/rally-replay.js
+       3. How it works: three steps
+       4. What is in the report
+       5. Price and booking
+       6. Footer
+
+     TEXT AND LANGUAGES: every text is in assets/js/translations.js under
+     "analysis.*", in English and Dutch. The English below is only a fallback.
+     PRICE: change "analysis.price" in translations.js, and also "price" in the
+     structured data below (that one is for Google).
+     BOOKING: the buttons open WhatsApp with a booking message already typed
+     ("analysis.whatsappMessage"). The number is in assets/js/whatsapp.js.
+     ========================================================================== -->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEO: what Google and social media show for this page -->
+  <title>Tennis analysis session – Tennis × Data by Jonathan Gan</title>
+  <meta name="description" content="Book a one-hour tennis analysis session with Jonathan Gan. We play a set and record it, and you get a full analysis of your game. €149.">
+  <meta name="author" content="Jonathan Gan">
+  <link rel="canonical" href="https://jonathan-gan.com/tennis-analysis.html">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0c3634">
+
+  <!-- Social preview (LinkedIn, WhatsApp, X, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jonathan-gan.com/tennis-analysis.html">
+  <meta property="og:title" content="Train smarter, not harder: tennis analysis session">
+  <meta property="og:description" content="We play a set and record it. You get a full analysis of your game and find your next target. One hour, €149.">
+  <meta property="og:image" content="https://jonathan-gan.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jonathan Gan with Rafael Nadal">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Structured data: tells Google this page is about a service with a price -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Tennis analysis session",
+    "serviceType": "Tennis match analysis",
+    "url": "https://jonathan-gan.com/tennis-analysis.html",
+    "description": "A one-hour session: we play a set and record it, followed by a full analysis of the player in a report.",
+    "provider": { "@type": "Person", "name": "Jonathan Gan", "url": "https://jonathan-gan.com/" },
+    "offers": { "@type": "Offer", "price": "149", "priceCurrency": "EUR" }
+  }
+  </script>
+
+  <!-- Fonts: Space Grotesk (titles) and Inter (text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <!-- ======================================================================
+       1. HEADER (the links go to the sections of the home page)
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Jonathan Gan</a>
+      <div class="header-right">
+        <nav aria-label="Main" data-i18n-attr="aria-label: nav.label">
+          <a href="index.html#about" data-i18n="nav.about">About</a>
+          <a href="index.html#passions" data-i18n="nav.passions">Tennis × Data</a>
+          <a href="index.html#services" data-i18n="nav.services">Services</a>
+          <a href="index.html#work" data-i18n="nav.work">Work</a>
+          <a class="keep-on-mobile" href="index.html#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+        <!-- Language dropdown with flags, built by assets/js/i18n.js -->
+        <div class="lang-switch" data-lang-switch></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ====================================================================
+         2. OPENING
+         The court is drawn by assets/js/rally-replay.js.
+         ==================================================================== -->
+    <section class="analysis-hero">
+      <div class="wrap">
+
+        <div class="analysis-intro">
+          <h1 data-i18n="analysis.title">Train smarter, not harder</h1>
+          <p class="hero-lead" data-i18n="analysis.lead">Book a tennis analysis session with me. We play a set and record it, then I do a full analysis of your game, so you can find your next target.</p>
+          <div class="buttons">
+            <a class="btn primary" href="#book" data-whatsapp="analysis.whatsappMessage" data-track="book-analysis" target="_blank" rel="noopener" data-i18n="analysis.book">Book on WhatsApp</a>
+            <a class="btn" href="#how" data-i18n="analysis.howLink">How it works</a>
+          </div>
+          <p class="analysis-terms"><b data-i18n="analysis.price">€149</b> <span data-i18n="analysis.terms">for a one-hour session, including your report</span></p>
+        </div>
+
+        <figure class="rally">
+          <svg id="rally-court" role="img" aria-label="Example rally on a tennis court seen from above" data-i18n-attr="aria-label: rally.chartLabel"></svg>
+          <figcaption>
+            <div class="rally-head">
+              <h2 data-i18n="rally.title">An example rally, shot by shot</h2>
+              <button type="button" id="rally-replay" data-i18n="rally.replay">Replay</button>
+            </div>
+            <!-- The list of shots, filled by rally-replay.js -->
+            <ol id="rally-shots"></ol>
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         3. HOW IT WORKS
+         ==================================================================== -->
+    <section class="band" id="how">
+      <div class="wrap">
+        <h2 data-i18n="analysis.how.title">From one set to your next target</h2>
+        <ol class="steps">
+          <li>
+            <h3 data-i18n="analysis.step1.title">We play a set</h3>
+            <p data-i18n="analysis.step1.text">You and me on court, in a one-hour session. The whole set is recorded on video.</p>
+          </li>
+          <li>
+            <h3 data-i18n="analysis.step2.title">I analyse your game</h3>
+            <p data-i18n="analysis.step2.text">Afterwards I go through the recording and do a full analysis of you as a player.</p>
+          </li>
+          <li>
+            <h3 data-i18n="analysis.step3.title">You get your report</h3>
+            <p data-i18n="analysis.step3.text">I send the report to you. Use it to choose the next target for your training.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         4. WHAT IS IN THE REPORT
+         ==================================================================== -->
+    <section class="band passions">
+      <div class="wrap report">
+        <div>
+          <h2 data-i18n="analysis.report.title">What your report shows</h2>
+          <p data-i18n="analysis.report.text">Facts from your own set, instead of a feeling about how it went.</p>
+        </div>
+        <dl>
+          <div>
+            <dt data-i18n="analysis.report.points.title">How every point ended</dt>
+            <dd data-i18n="analysis.report.points.text">Your winners and your errors, with errors split into forced and unforced.</dd>
+          </div>
+          <div>
+            <dt data-i18n="analysis.report.serve.title">Your serve</dt>
+            <dd data-i18n="analysis.report.serve.text">First and second serve percentages, with an estimate of your serve speed.</dd>
+          </div>
+          <div>
+            <dt data-i18n="analysis.report.placement.title">Where the ball lands</dt>
+            <dd data-i18n="analysis.report.placement.text">The placement of your serves and shots, drawn on a court.</dd>
+          </div>
+          <div>
+            <dt data-i18n="analysis.report.strokes.title">Stroke by stroke</dt>
+            <dd data-i18n="analysis.report.strokes.text">How often each stroke, such as your forehand and backhand, stays in play.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         5. PRICE AND BOOKING
+         ==================================================================== -->
+    <section class="band contact" id="book">
+      <div class="wrap">
+        <h2 data-i18n="analysis.book.title">Ready to find your next target?</h2>
+        <p data-i18n="analysis.book.text">One hour on court, a recorded set and a full analysis in your report, for €149. Send me a message and we will pick a time.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#book" data-whatsapp="analysis.whatsappMessage" data-track="book-analysis" target="_blank" rel="noopener" data-i18n="analysis.book">Book on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ======================================================================
+       6. FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year"></span> Jonathan Gan</span>
+      <span>
+        <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
+        <button type="button" data-consent-open data-i18n="footer.cookies">Cookie settings</button>
+      </span>
+    </div>
+  </footer>
+
+
+  <!-- ======================================================================
+       SCRIPTS (translations and i18n first: the others use them)
+       ====================================================================== -->
+  <script src="assets/js/translations.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/consent.js"></script>       <!-- cookie banner + Google Analytics -->
+  <script src="assets/js/sections.js"></script>      <!-- header and footer year -->
+  <script src="assets/js/whatsapp.js"></script>      <!-- booking buttons -->
+  <script src="assets/js/rally-replay.js"></script>  <!-- example rally on the court -->
+
+</body>
+</html>
