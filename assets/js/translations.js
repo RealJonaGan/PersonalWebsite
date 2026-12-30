@@ -51,6 +51,10 @@ window.TRANSLATIONS = {
     en: "Tennis × Data",
     nl: "Tennis × Data",
   },
+  "nav.services": {
+    en: "Services",
+    nl: "Diensten",
+  },
   "nav.work": {
     en: "Work",
     nl: "Werk",
@@ -341,6 +345,176 @@ window.TRANSLATIONS = {
       "end of season": "einde seizoen",
       "now": "nu",
     },
+  },
+
+  // ---- Services (home page) ----
+  "services.title": {
+    en: "Services",
+    nl: "Diensten",
+  },
+  "services.analysis.title": {
+    en: "Tennis × Data analysis session",
+    nl: "Tennis × Data-analysesessie",
+  },
+  "services.analysis.text": {
+    en: "We play a set and record it, then I do a full analysis of your game. The report helps you find your next target.",
+    nl: "We spelen een set en nemen die op, daarna analyseer ik je spel volledig. Met het rapport vind je je volgende doel.",
+  },
+  "services.analysis.terms": {
+    en: "One-hour session, report included",
+    nl: "Sessie van een uur, inclusief rapport",
+  },
+  "services.analysis.link": {
+    en: "See the session",
+    nl: "Bekijk de sessie",
+  },
+
+  // ---- Tennis analysis page (tennis-analysis.html) ----
+  "analysis.meta.title": {
+    en: "Tennis analysis session – Tennis × Data by Jonathan Gan",
+    nl: "Tennisanalyse-sessie – Tennis × Data door Jonathan Gan",
+  },
+  "analysis.meta.description": {
+    en: "Book a one-hour tennis analysis session with Jonathan Gan. We play a set and record it, and you get a full analysis of your game. €149.",
+    nl: "Boek een tennisanalyse van een uur met Jonathan Gan. We spelen een set en nemen die op, en jij krijgt een volledige analyse van je spel. € 149.",
+  },
+  "analysis.price": {
+    en: "€149",
+    nl: "€ 149",
+  },
+  "analysis.title": {
+    en: "Train smarter, not harder",
+    nl: "Train slimmer, niet harder",
+  },
+  "analysis.lead": {
+    en: "Book a tennis analysis session with me. We play a set and record it, then I do a full analysis of your game, so you can find your next target.",
+    nl: "Boek een tennisanalyse met mij. We spelen een set en nemen die op, daarna analyseer ik je spel volledig, zodat jij je volgende doel vindt.",
+  },
+  "analysis.terms": {
+    en: "for a one-hour session, including your report",
+    nl: "voor een sessie van een uur, inclusief je rapport",
+  },
+  "analysis.book": {
+    en: "Book on WhatsApp",
+    nl: "Boek via WhatsApp",
+  },
+  "analysis.howLink": {
+    en: "How it works",
+    nl: "Zo werkt het",
+  },
+  "analysis.whatsappMessage": {
+    en: "Hi Jonathan, I would like to book a tennis analysis session (€149).",
+    nl: "Hoi Jonathan, ik wil graag een tennisanalyse-sessie boeken (€ 149).",
+  },
+  "analysis.how.title": {
+    en: "From one set to your next target",
+    nl: "Van één set naar je volgende doel",
+  },
+  "analysis.step1.title": {
+    en: "We play a set",
+    nl: "We spelen een set",
+  },
+  "analysis.step1.text": {
+    en: "You and me on court, in a one-hour session. The whole set is recorded on video.",
+    nl: "Jij en ik op de baan, in een sessie van een uur. De hele set wordt op video opgenomen.",
+  },
+  "analysis.step2.title": {
+    en: "I analyse your game",
+    nl: "Ik analyseer je spel",
+  },
+  "analysis.step2.text": {
+    en: "Afterwards I go through the recording and do a full analysis of you as a player.",
+    nl: "Daarna neem ik de opname door en maak ik een volledige analyse van jou als speler.",
+  },
+  "analysis.step3.title": {
+    en: "You get your report",
+    nl: "Je krijgt je rapport",
+  },
+  "analysis.step3.text": {
+    en: "I send the report to you. Use it to choose the next target for your training.",
+    nl: "Ik stuur het rapport naar je toe. Kies daarmee het volgende doel voor je training.",
+  },
+  "analysis.report.title": {
+    en: "What your report shows",
+    nl: "Wat er in je rapport staat",
+  },
+  "analysis.report.text": {
+    en: "Facts from your own set, instead of a feeling about how it went.",
+    nl: "Feiten uit je eigen set, in plaats van een gevoel over hoe het ging.",
+  },
+  "analysis.report.points.title": {
+    en: "How every point ended",
+    nl: "Hoe elk punt eindigde",
+  },
+  "analysis.report.points.text": {
+    en: "Your winners and your errors, with errors split into forced and unforced.",
+    nl: "Je winners en je fouten, met de fouten verdeeld in afgedwongen en onnodig.",
+  },
+  "analysis.report.serve.title": {
+    en: "Your serve",
+    nl: "Je service",
+  },
+  "analysis.report.serve.text": {
+    en: "First and second serve percentages, with an estimate of your serve speed.",
+    nl: "Percentages van je eerste en tweede service, met een schatting van je servicesnelheid.",
+  },
+  "analysis.report.placement.title": {
+    en: "Where the ball lands",
+    nl: "Waar de bal landt",
+  },
+  "analysis.report.placement.text": {
+    en: "The placement of your serves and shots, drawn on a court.",
+    nl: "De plaatsing van je services en slagen, getekend op een baan.",
+  },
+  "analysis.report.strokes.title": {
+    en: "Stroke by stroke",
+    nl: "Slag voor slag",
+  },
+  "analysis.report.strokes.text": {
+    en: "How often each stroke, such as your forehand and backhand, stays in play.",
+    nl: "Hoe vaak elke slag, zoals je forehand en backhand, in het spel blijft.",
+  },
+  "analysis.book.title": {
+    en: "Ready to find your next target?",
+    nl: "Klaar voor je volgende doel?",
+  },
+  "analysis.book.text": {
+    en: "One hour on court, a recorded set and a full analysis in your report, for €149. Send me a message and we will pick a time.",
+    nl: "Een uur op de baan, een opgenomen set en een volledige analyse in je rapport, voor € 149. Stuur me een bericht, dan prikken we een moment.",
+  },
+
+  // ---- Example rally on the tennis analysis page (assets/js/rally-replay.js) ----
+  "rally.title": {
+    en: "An example rally, shot by shot",
+    nl: "Een voorbeeldrally, slag voor slag",
+  },
+  "rally.replay": {
+    en: "Replay",
+    nl: "Opnieuw",
+  },
+  "rally.chartLabel": {
+    en: "Example rally of five shots on a tennis court seen from above, from a wide serve to a winner down the line",
+    nl: "Voorbeeldrally van vijf slagen op een tennisbaan van bovenaf, van een service naar buiten tot een winner langs de lijn",
+  },
+  "rally.serve": {
+    en: "Serve, out wide",
+    nl: "Service naar buiten",
+  },
+  "rally.return": {
+    en: "Return, cross-court",
+    nl: "Return, cross",
+  },
+  "rally.deep": {
+    en: "Cross-court, deep",
+    nl: "Cross, diep",
+  },
+  "rally.short": {
+    en: "Cross-court, short",
+    nl: "Cross, kort",
+  },
+  "rally.winner": {
+    en: "Winner, down the line",
+    nl: "Winner langs de lijn",
   },
 
   // ---- Selected work (icons and tool chips are in assets/js/sections.js) ----

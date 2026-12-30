@@ -92,9 +92,12 @@
 
   function applyToHead() {
     document.documentElement.lang = current;
-    document.title = t("meta.title");
+    // Each page has its own title and description. The home page uses "meta.*";
+    // another page names its keys in <html data-meta="...">.
+    const meta = document.documentElement.dataset.meta || "meta";
+    document.title = t(`${meta}.title`);
     const description = document.querySelector('meta[name="description"]');
-    if (description) description.setAttribute("content", t("meta.description"));
+    if (description) description.setAttribute("content", t(`${meta}.description`));
   }
 
 

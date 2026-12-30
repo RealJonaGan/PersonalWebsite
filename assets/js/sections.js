@@ -131,6 +131,9 @@
   /* ------------------------------------------------------------------------
      6. DRAW, AND DRAW AGAIN WHEN THE LANGUAGE CHANGES
      ------------------------------------------------------------------------ */
+  // Only the home page has skill bars and project cards
+  if (!document.getElementById("skills")) return;
+
   renderSkills();
   renderProjects();
   i18n.onChange(() => {

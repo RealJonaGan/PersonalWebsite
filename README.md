@@ -7,7 +7,8 @@ Plain HTML, CSS and JavaScript. No build step.
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The page, section by section |
+| `index.html` | The home page, section by section |
+| `tennis-analysis.html` | Service page: book a Tennis × Data analysis session |
 | `privacy.html` | Privacy policy (linked from the cookie banner) |
 | `CNAME` | Tells GitHub Pages to serve the site on jonathan-gan.com |
 | `robots.txt`, `sitemap.xml` | Help Google find and index the pages |
@@ -19,6 +20,7 @@ Plain HTML, CSS and JavaScript. No build step.
 | `assets/js/consent.js` | Cookie banner and Google Analytics (G-KEDYZ91RNH, only after Accept) |
 | `assets/js/sections.js` | Skill bars and project cards: edit the lists at the top |
 | `assets/js/serve-chart.js` | Serve chart on a real tennis court |
+| `assets/js/rally-replay.js` | Example rally on the service page: edit the RALLY list at the top |
 | `data/knltb-ratings.xlsx` | KNLTB ratings: open in Excel, add a row per new season, upload again |
 | `assets/js/rating-chart.js` | Reads the Excel file and draws the rating chart |
 | `assets/js/hero-3d.js` | 3D tennis ball scene (three.js) |
