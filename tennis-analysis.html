@@ -9,15 +9,18 @@
           and an example rally on a tennis court    -> assets/js/rally-replay.js
        3. How it works: three steps
        4. What is in the report
-       5. Price and booking
-       6. Footer
+       5. Sample report: two pages, linking to the PDF
+          assets/reports/sample-match-report.pdf
+       6. The other service: send your own video
+       7. Price and booking
+       8. Footer
 
      TEXT AND LANGUAGES: every text is in assets/js/translations.js under
      "analysis.*", in English and Dutch. The English below is only a fallback.
-     PRICE: change "analysis.price" in translations.js, and also "price" in the
-     structured data below (that one is for Google).
+     PRICES: change them in assets/js/settings.js. For the session on court,
+     also change "price" in the structured data below (that one is for Google).
      BOOKING: the buttons open WhatsApp with a booking message already typed
-     ("analysis.whatsappMessage"). The number is in assets/js/whatsapp.js.
+     ("analysis.whatsappMessage"). The number is in assets/js/settings.js.
      ========================================================================== -->
 
 <head>
@@ -25,7 +28,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- SEO: what Google and social media show for this page -->
   <title>Tennis analysis session – Tennis × Data by Jonathan Gan</title>
-  <meta name="description" content="Book a one-hour tennis analysis session with Jonathan Gan. We play a set and record it, and you get a full analysis of your game. €149.">
+  <meta name="description" content="Book a one-hour tennis analysis session with Jonathan Gan. We play a set and record it, and you get a full analysis of your game.">
   <meta name="author" content="Jonathan Gan">
   <link rel="canonical" href="https://jonathan-gan.com/tennis-analysis.html">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -35,14 +38,15 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jonathan-gan.com/tennis-analysis.html">
   <meta property="og:title" content="Train smarter, not harder: tennis analysis session">
-  <meta property="og:description" content="We play a set and record it. You get a full analysis of your game and find your next target. One hour, €149.">
+  <meta property="og:description" content="We play a set and record it. You get a full analysis of your game and find your next target.">
   <meta property="og:image" content="https://jonathan-gan.com/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Jonathan Gan with Rafael Nadal">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Structured data: tells Google this page is about a service with a price -->
+  <!-- Structured data: tells Google this page is about a service with a price.
+       Keep "price" the same as tennisDataPrice in assets/js/settings.js. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -102,7 +106,7 @@
             <a class="btn primary" href="#book" data-whatsapp="analysis.whatsappMessage" data-track="book-analysis" target="_blank" rel="noopener" data-i18n="analysis.book">Book on WhatsApp</a>
             <a class="btn" href="#how" data-i18n="analysis.howLink">How it works</a>
           </div>
-          <p class="analysis-terms"><b data-i18n="analysis.price">€149</b> <span data-i18n="analysis.terms">for a one-hour session, including your report</span></p>
+          <p class="analysis-terms"><b data-i18n="analysis.price"></b> <span data-i18n="analysis.terms">for a one-hour session, including your report</span></p>
         </div>
 
         <figure class="rally">
@@ -177,12 +181,59 @@
 
 
     <!-- ====================================================================
-         5. PRICE AND BOOKING
+         5. SAMPLE REPORT
+         A real report of one of Jonathan's own games, without the name of the
+         opponent. To show another report: replace the PDF and both pictures
+         (assets/img/sample-report-1.webp and -2.webp, one per page).
+         ==================================================================== -->
+    <section class="band" id="sample">
+      <div class="wrap sample">
+        <div>
+          <h2 data-i18n="sample.title">See a sample report</h2>
+          <p data-i18n="sample.text">This is a real one: a single game I served, 8 points long. I left out my opponent's name. Yours covers the set we play.</p>
+          <a class="btn dark" href="assets/reports/sample-match-report.pdf" target="_blank" rel="noopener" data-track="sample-report" data-i18n="sample.open">Open the report (PDF)</a>
+        </div>
+        <div class="sample-pages">
+          <a href="assets/reports/sample-match-report.pdf" target="_blank" rel="noopener" data-track="sample-report">
+            <img src="assets/img/sample-report-1.webp" width="909" height="1287" loading="lazy"
+                 alt="Page 1 of the sample report: points won, serve percentages, a court with landing spots and how each point ended"
+                 data-i18n-attr="alt: sample.page1Alt">
+          </a>
+          <a href="assets/reports/sample-match-report.pdf#page=2" target="_blank" rel="noopener" data-track="sample-report">
+            <img src="assets/img/sample-report-2.webp" width="909" height="1287" loading="lazy"
+                 alt="Page 2 of the sample report: ATP metrics for serve and return"
+                 data-i18n-attr="alt: sample.page2Alt">
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         6. SEND YOUR OWN VIDEO (the second service)
+         ==================================================================== -->
+    <section class="band passions" id="video">
+      <div class="wrap report">
+        <div>
+          <h2 data-i18n="video.title">Already have a match on video?</h2>
+        </div>
+        <div class="video-offer">
+          <p data-i18n="video.text">Then we do not have to play first. Send me your own video, I do the data analysis and you receive the analysis report.</p>
+          <p class="analysis-terms"><b data-i18n="video.price"></b> <span data-i18n="video.terms">for the analysis of your own video, including the report</span></p>
+          <a class="btn primary" href="#video" data-whatsapp="video.whatsappMessage" data-track="book-video-analysis" target="_blank" rel="noopener" data-i18n="video.book">Send your video</a>
+          <p class="note" data-i18n="video.note">Send me the video with WeTransfer: paste the link in WhatsApp, which opens with the button. Or give it to me in person with AirDrop.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         7. PRICE AND BOOKING
          ==================================================================== -->
     <section class="band contact" id="book">
       <div class="wrap">
         <h2 data-i18n="analysis.book.title">Ready to find your next target?</h2>
-        <p data-i18n="analysis.book.text">One hour on court, a recorded set and a full analysis in your report, for €149. Send me a message and we will pick a time.</p>
+        <p data-i18n="analysis.book.text">One hour on court, a recorded set and a full analysis in your report. Send me a message and we will pick a time.</p>
         <div class="buttons">
           <a class="btn primary" href="#book" data-whatsapp="analysis.whatsappMessage" data-track="book-analysis" target="_blank" rel="noopener" data-i18n="analysis.book">Book on WhatsApp</a>
         </div>
@@ -193,7 +244,7 @@
 
 
   <!-- ======================================================================
-       6. FOOTER
+       8. FOOTER
        ====================================================================== -->
   <footer class="site-footer">
     <div class="wrap">
@@ -207,8 +258,9 @@
 
 
   <!-- ======================================================================
-       SCRIPTS (translations and i18n first: the others use them)
+       SCRIPTS (settings, translations and i18n first: the others use them)
        ====================================================================== -->
+  <script src="assets/js/settings.js"></script>      <!-- prices and WhatsApp number -->
   <script src="assets/js/translations.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/consent.js"></script>       <!-- cookie banner + Google Analytics -->

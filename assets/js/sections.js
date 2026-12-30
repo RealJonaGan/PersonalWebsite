@@ -55,15 +55,17 @@
 
 
   /* ------------------------------------------------------------------------
-     4. PROJECT CARDS (placeholders for now)
+     4. PROJECT CARDS
      key:  the card's title and text in assets/js/translations.js
            (project.<key>.title and project.<key>.text)
      icon: one of the drawings in ICONS below
      tools: the chips under the card (the same in every language)
+     link:  the page the card opens (its text is project.<key>.link).
+            A card without a link is still a placeholder and says so.
      ------------------------------------------------------------------------ */
   const PROJECTS = [
     { key: "data",    icon: "chart", tools: ["SQL", "Power BI"] },
-    { key: "tennis",  icon: "ball",  tools: ["Python", "Video"] },
+    { key: "tennis",  icon: "ball",  tools: ["Python", "Video"], link: "tennis-analysis.html" },
     { key: "digital", icon: "web",   tools: ["AI", "Claude", "Vibe coding"] },
   ];
 
@@ -101,7 +103,9 @@
       <h3>${i18n.t(`project.${project.key}.title`)}</h3>
       <p>${i18n.t(`project.${project.key}.text`)}</p>
       <div class="chips">${project.tools.map((tool) => `<span>${tool}</span>`).join("")}</div>
-      <small>${i18n.t("work.placeholder")}</small>
+      ${project.link
+        ? `<a class="card-link" href="${project.link}">${i18n.t(`project.${project.key}.link`)}</a>`
+        : `<small>${i18n.t("work.placeholder")}</small>`}
     </article>`).join("");
     addTilt();
   }

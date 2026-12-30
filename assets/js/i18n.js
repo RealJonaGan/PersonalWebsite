@@ -12,6 +12,7 @@
    For other scripts (charts, cards, cookie banner):
      i18n.t("key")                       the text in the current language
      i18n.t("key", { count: 3 })         fills in {count}
+     A name from assets/js/settings.js, such as {tennisDataPrice}, is always filled in
      i18n.onChange(function () {...})    runs again after a language switch
 
    Which language a visitor gets, first match wins:
@@ -41,9 +42,10 @@
       console.warn(`No translation for "${key}"`);
       return key;
     }
-    if (typeof text !== "string" || !values) return text;
-    // fill in {name} placeholders
-    return text.replace(/\{(\w+)\}/g, (match, name) => (name in values ? values[name] : match));
+    if (typeof text !== "string") return text;
+    // fill in {name} placeholders: the settings (prices), and what the caller gives
+    const known = { ...window.SETTINGS, ...values };
+    return text.replace(/\{(\w+)\}/g, (match, name) => (name in known ? known[name] : match));
   }
 
 

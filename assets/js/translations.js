@@ -16,6 +16,7 @@
 
    Small rules:
      - {name} in a text is filled in by the code (a number, a year...).
+     - {tennisDataPrice} and {videoAnalysisPrice} come from assets/js/settings.js.
      - Keys ending in "Html" may contain simple HTML such as <strong> or <a>.
      - A missing Dutch line falls back to the English one.
    ========================================================================== */
@@ -368,6 +369,22 @@ window.TRANSLATIONS = {
     en: "See the session",
     nl: "Bekijk de sessie",
   },
+  "services.video.title": {
+    en: "Data analysis of your own video",
+    nl: "Data-analyse van je eigen video",
+  },
+  "services.video.text": {
+    en: "Send me a video of your own match and receive the analysis report.",
+    nl: "Stuur me een video van je eigen wedstrijd en ontvang het analyserapport.",
+  },
+  "services.video.terms": {
+    en: "Analysis report of your own video",
+    nl: "Analyserapport van je eigen video",
+  },
+  "services.video.link": {
+    en: "See how it works",
+    nl: "Bekijk hoe het werkt",
+  },
 
   // ---- Tennis analysis page (tennis-analysis.html) ----
   "analysis.meta.title": {
@@ -375,12 +392,12 @@ window.TRANSLATIONS = {
     nl: "Tennisanalyse-sessie – Tennis × Data door Jonathan Gan",
   },
   "analysis.meta.description": {
-    en: "Book a one-hour tennis analysis session with Jonathan Gan. We play a set and record it, and you get a full analysis of your game. €149.",
-    nl: "Boek een tennisanalyse van een uur met Jonathan Gan. We spelen een set en nemen die op, en jij krijgt een volledige analyse van je spel. € 149.",
+    en: "Book a one-hour tennis analysis session with Jonathan Gan. We play a set and record it, and you get a full analysis of your game.",
+    nl: "Boek een tennisanalyse van een uur met Jonathan Gan. We spelen een set en nemen die op, en jij krijgt een volledige analyse van je spel.",
   },
   "analysis.price": {
-    en: "€149",
-    nl: "€ 149",
+    en: "€{tennisDataPrice}",
+    nl: "€ {tennisDataPrice}",
   },
   "analysis.title": {
     en: "Train smarter, not harder",
@@ -403,8 +420,8 @@ window.TRANSLATIONS = {
     nl: "Zo werkt het",
   },
   "analysis.whatsappMessage": {
-    en: "Hi Jonathan, I would like to book a tennis analysis session (€149).",
-    nl: "Hoi Jonathan, ik wil graag een tennisanalyse-sessie boeken (€ 149).",
+    en: "Hi Jonathan, I would like to book a tennis analysis session (€{tennisDataPrice}).",
+    nl: "Hoi Jonathan, ik wil graag een tennisanalyse-sessie boeken (€ {tennisDataPrice}).",
   },
   "analysis.how.title": {
     en: "From one set to your next target",
@@ -474,13 +491,61 @@ window.TRANSLATIONS = {
     en: "How often each stroke, such as your forehand and backhand, stays in play.",
     nl: "Hoe vaak elke slag, zoals je forehand en backhand, in het spel blijft.",
   },
+  "sample.title": {
+    en: "See a sample report",
+    nl: "Bekijk een voorbeeldrapport",
+  },
+  "sample.text": {
+    en: "This is a real one: a single game I served, 8 points long. I left out my opponent's name. Yours covers the set we play.",
+    nl: "Dit is een echt rapport: één game waarin ik serveerde, van 8 punten. De naam van mijn tegenstander heb ik weggelaten. Dat van jou gaat over de set die we spelen.",
+  },
+  "sample.open": {
+    en: "Open the report (PDF)",
+    nl: "Open het rapport (pdf, Engels)",
+  },
+  "sample.page1Alt": {
+    en: "Page 1 of the sample report: points won, serve percentages, a court with landing spots and how each point ended",
+    nl: "Pagina 1 van het voorbeeldrapport: gewonnen punten, servicepercentages, een baan met landingsplekken en hoe elk punt eindigde",
+  },
+  "sample.page2Alt": {
+    en: "Page 2 of the sample report: ATP metrics for serve and return",
+    nl: "Pagina 2 van het voorbeeldrapport: ATP-statistieken voor service en return",
+  },
+  "video.title": {
+    en: "Already have a match on video?",
+    nl: "Heb je al een wedstrijd op video?",
+  },
+  "video.text": {
+    en: "Then we do not have to play first. Send me your own video, I do the data analysis and you receive the analysis report.",
+    nl: "Dan hoeven we niet eerst te spelen. Stuur me je eigen video, ik doe de data-analyse en jij ontvangt het analyserapport.",
+  },
+  "video.price": {
+    en: "€{videoAnalysisPrice}",
+    nl: "€ {videoAnalysisPrice}",
+  },
+  "video.terms": {
+    en: "for the analysis of your own video, including the report",
+    nl: "voor de analyse van je eigen video, inclusief het rapport",
+  },
+  "video.book": {
+    en: "Send your video",
+    nl: "Stuur je video",
+  },
+  "video.note": {
+    en: "Send me the video with WeTransfer: paste the link in WhatsApp, which opens with the button. Or give it to me in person with AirDrop.",
+    nl: "Stuur de video met WeTransfer: plak de link in WhatsApp, dat opent met de knop. Of geef hem persoonlijk aan mij met AirDrop.",
+  },
+  "video.whatsappMessage": {
+    en: "Hi Jonathan, I have a video of my own match and I would like to receive an analysis report.",
+    nl: "Hoi Jonathan, ik heb een video van mijn eigen wedstrijd en wil graag een analyserapport ontvangen.",
+  },
   "analysis.book.title": {
     en: "Ready to find your next target?",
     nl: "Klaar voor je volgende doel?",
   },
   "analysis.book.text": {
-    en: "One hour on court, a recorded set and a full analysis in your report, for €149. Send me a message and we will pick a time.",
-    nl: "Een uur op de baan, een opgenomen set en een volledige analyse in je rapport, voor € 149. Stuur me een bericht, dan prikken we een moment.",
+    en: "One hour on court, a recorded set and a full analysis in your report, for €{tennisDataPrice}. Send me a message and we will pick a time.",
+    nl: "Een uur op de baan, een opgenomen set en een volledige analyse in je rapport, voor € {tennisDataPrice}. Stuur me een bericht, dan prikken we een moment.",
   },
 
   // ---- Example rally on the tennis analysis page (assets/js/rally-replay.js) ----
@@ -535,12 +600,16 @@ window.TRANSLATIONS = {
     nl: "Eén regel over het probleem, wat je bouwde en welk effect het had.",
   },
   "project.tennis.title": {
-    en: "Tennis analytics side project",
-    nl: "Tennisanalyse als zijproject",
+    en: "Tennis × Data match analysis",
+    nl: "Tennis × Data-wedstrijdanalyse",
   },
   "project.tennis.text": {
-    en: "For example a match tracker or a serve analysis built from your own sessions.",
-    nl: "Bijvoorbeeld een wedstrijdtracker of een service-analyse op basis van je eigen trainingen.",
+    en: "I turn a match video into a report that shows where serves and shots land, and how every point ended.",
+    nl: "Ik maak van een wedstrijdvideo een rapport dat laat zien waar services en slagen landen, en hoe elk punt eindigde.",
+  },
+  "project.tennis.link": {
+    en: "See the session and a sample report",
+    nl: "Bekijk de sessie en een voorbeeldrapport",
   },
   "project.digital.title": {
     en: "Digital or web project",
@@ -591,6 +660,16 @@ window.TRANSLATIONS = {
   "footer.cookies": {
     en: "Cookie settings",
     nl: "Cookie-instellingen",
+  },
+
+  // ---- Privacy page: browser tab and Google snippet ----
+  "privacy.meta.title": {
+    en: "Privacy policy",
+    nl: "Privacybeleid",
+  },
+  "privacy.meta.description": {
+    en: "How jonathan-gan.com handles personal data and cookies.",
+    nl: "Hoe jonathan-gan.com omgaat met persoonsgegevens en cookies.",
   },
 
   // ---- Cookie banner ----

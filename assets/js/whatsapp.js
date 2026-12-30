@@ -4,7 +4,7 @@
    "WhatsApp" button in the Contact section. Both open a WhatsApp chat with
    you, with a short opening message already typed (in the visitor's language).
 
-   Set your number below. Until it is set, the WhatsApp buttons stay hidden,
+   Set your number in assets/js/settings.js. Until it is set, these buttons stay hidden,
    so visitors never see a button that does not work.
 
    The opening message is in assets/js/translations.js ("whatsapp.message").
@@ -16,25 +16,17 @@
 (function () {
 
   /* ------------------------------------------------------------------------
-     SETTINGS
-     Your mobile number in international format, digits only:
-     "31612345678" is best; a Dutch "0612345678" also works (it is turned into 316...).
-     ------------------------------------------------------------------------ */
-  const WHATSAPP_NUMBER = "0614589090";
-
-
-  /* ------------------------------------------------------------------------
      LINKS
      ------------------------------------------------------------------------ */
   const buttons = document.querySelectorAll("[data-whatsapp]");
   // Digits only. A Dutch number written as 06... becomes 316... (what WhatsApp needs)
-  const number = WHATSAPP_NUMBER
+  const number = window.SETTINGS.whatsappNumber
     .replace(/\D/g, "")
     .replace(/^00/, "")
     .replace(/^0/, "31");
 
   if (!number) {
-    console.info("WhatsApp buttons are hidden: set WHATSAPP_NUMBER in assets/js/whatsapp.js");
+    console.info("WhatsApp buttons are hidden: set whatsappNumber in assets/js/settings.js");
     return;
   }
 
