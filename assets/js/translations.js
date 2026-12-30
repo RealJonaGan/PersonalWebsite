@@ -362,8 +362,8 @@ window.TRANSLATIONS = {
     nl: "We spelen een set en nemen die op, daarna analyseer ik je spel volledig. Met het rapport vind je je volgende doel.",
   },
   "services.analysis.terms": {
-    en: "One-hour session, report included",
-    nl: "Sessie van een uur, inclusief rapport",
+    en: "One-hour session, court costs and report included",
+    nl: "Sessie van een uur, inclusief baankosten en rapport",
   },
   "services.analysis.link": {
     en: "See the session",
@@ -408,8 +408,8 @@ window.TRANSLATIONS = {
     nl: "Boek een tennisanalyse met mij. We spelen een set en nemen die op, daarna analyseer ik je spel volledig, zodat jij je volgende doel vindt.",
   },
   "analysis.terms": {
-    en: "for a one-hour session, including your report",
-    nl: "voor een sessie van een uur, inclusief je rapport",
+    en: "for a one-hour session, including court costs and your report",
+    nl: "voor een sessie van een uur, inclusief baankosten en je rapport",
   },
   "analysis.book": {
     en: "Book on WhatsApp",
@@ -544,8 +544,8 @@ window.TRANSLATIONS = {
     nl: "Klaar voor je volgende doel?",
   },
   "analysis.book.text": {
-    en: "One hour on court, a recorded set and a full analysis in your report, for €{tennisDataPrice}. Send me a message and we will pick a time.",
-    nl: "Een uur op de baan, een opgenomen set en een volledige analyse in je rapport, voor € {tennisDataPrice}. Stuur me een bericht, dan prikken we een moment.",
+    en: "One hour on court, a recorded set and a full analysis in your report, for €{tennisDataPrice}, court costs included. Send me a message and we will pick a time.",
+    nl: "Een uur op de baan, een opgenomen set en een volledige analyse in je rapport, voor € {tennisDataPrice}, inclusief baankosten. Stuur me een bericht, dan prikken we een moment.",
   },
 
   // ---- Example rally on the tennis analysis page (assets/js/rally-replay.js) ----

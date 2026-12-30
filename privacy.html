@@ -7,8 +7,8 @@
      site: Google Analytics (only after consent), and the videos, reports and
      messages of the tennis analysis services.
      The retention periods are in section 5: keep to them, or change them here.
-     The policy itself is only in English. The cookie banner and the footer
-     follow the visitor's language, like on the other pages.
+     The whole policy is in this file twice: first in English, then in Dutch.
+     Visitors see the one in their language. If you change one, change the other.
      TODO: add a contact email address in section 1 and section 8.
      ========================================================================== -->
 
@@ -30,6 +30,9 @@
     .policy h2 { font-size: 24px; margin: 36px 0 10px; }
     .policy p, .policy li { color: var(--ink-soft); font-size: 17px; }
     .policy p + p { margin-top: 12px; }
+    /* Show only the text in the chosen language (i18n.js sets it on <html>) */
+    html[lang="nl"] .policy[lang="en"],
+    html[lang="en"] .policy[lang="nl"] { display: none; }
     .policy ul { margin: 12px 0; padding-left: 22px; }
     .policy li + li { margin-top: 6px; }
     .policy strong { color: var(--ink); font-weight: 600; }
@@ -52,14 +55,19 @@
   <header class="site-header solid">
     <div class="wrap">
       <a class="brand" href="index.html"><span class="brand-dot"></span>Jonathan Gan</a>
-      <nav aria-label="Main">
-        <a class="keep-on-mobile" href="index.html">Home</a>
-      </nav>
+      <div class="header-right">
+        <nav aria-label="Main" data-i18n-attr="aria-label: nav.label">
+          <a class="keep-on-mobile" href="index.html">Home</a>
+        </nav>
+        <!-- Language dropdown with flags, built by assets/js/i18n.js -->
+        <div class="lang-switch" data-lang-switch></div>
+      </div>
     </div>
   </header>
 
-  <main lang="en" class="band" style="padding-top: 120px">
-    <div class="wrap policy">
+  <main class="band" style="padding-top: 120px">
+    <!-- ENGLISH -->
+    <div class="wrap policy" lang="en">
       <a class="back" href="index.html">← Back to the homepage</a>
       <h1>Privacy policy</h1>
       <p>Last updated: December 2026.</p>
@@ -107,6 +115,57 @@
 
       <h2>8. Your rights</h2>
       <p>You can ask me to show, correct, delete, restrict or hand over your data, and you can object to how I use it. Contact me through WhatsApp or LinkedIn. You can also complain to the Dutch Data Protection Authority (<a href="https://www.autoriteitpersoonsgegevens.nl/" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>).</p>
+    </div>
+
+    <!-- NEDERLANDS -->
+    <div class="wrap policy" lang="nl">
+      <a class="back" href="index.html">← Terug naar de homepage</a>
+      <h1>Privacybeleid</h1>
+      <p>Laatst bijgewerkt: december 2026.</p>
+
+      <h2>1. Wie is verantwoordelijk</h2>
+      <p>Jonathan Gan, de eigenaar van deze website (jonathan-gan.com), gevestigd in Nederland. Je bereikt me via WhatsApp, met de knoppen op deze site, of via <a href="https://www.linkedin.com/in/jonathan-gan/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+
+      <h2>2. Als je deze site bezoekt</h2>
+      <p>De site heeft geen formulieren of accounts. Ik gebruik Google Analytics om te begrijpen hoe de site wordt gebruikt (welke pagina's worden bezocht, ongeveer waarvandaan en op welk apparaat), maar alleen als je dat accepteert in de cookiebanner. IP-adressen worden geanonimiseerd. Grondslag: je toestemming, die je altijd kunt intrekken.</p>
+      <p>Je cookiekeuze wordt in je browser bewaard, zodat je de banner niet bij elk bezoek ziet. Dat is strikt noodzakelijk. Je kunt je keuze wijzigen met “Cookie-instellingen” onderaan de pagina; na ongeveer zes maanden vraag ik het opnieuw.</p>
+
+      <h2>3. Als je een tennisanalyse boekt</h2>
+      <p>Om een sessie of een analyse van je eigen video af te spreken en je het rapport te sturen, gebruik ik:</p>
+      <ul>
+        <li>je naam, telefoonnummer en berichten, als je contact opneemt via WhatsApp;</li>
+        <li>de video: de opname van de set die we spelen, of de video die jij me stuurt;</li>
+        <li>het analyserapport dat ik daarvan maak;</li>
+        <li>de gegevens die nodig zijn voor je factuur.</li>
+      </ul>
+      <p>Grondslag: onze overeenkomst, want zonder deze gegevens kan ik de analyse niet doen. Facturen moet ik volgens de wet bewaren. Ik neem geen geautomatiseerde besluiten over je.</p>
+
+      <h2>4. Als je de andere speler in een video bent</h2>
+      <p>Als iemand mij een video stuurt van een wedstrijd tegen jou, zie ik jou in die video en kunnen jouw slagen in het rapport van die speler staan. Ik heb de video van die speler gekregen. Ik gebruik hem alleen voor de analyse waar die speler om vroeg. Grondslag: gerechtvaardigd belang, namelijk het maken van die analyse. Je kunt hiertegen bezwaar maken; neem contact op, dan kijk ik ernaar.</p>
+
+      <h2>5. Hoelang ik het bewaar</h2>
+      <table>
+        <tr><th scope="row">Video</th><td>Verwijderd 30 dagen nadat ik het rapport heb gestuurd</td></tr>
+        <tr><th scope="row">Rapport</th><td>Maximaal 12 maanden, zodat we kunnen vergelijken als je terugkomt. Eerder als je dat vraagt</td></tr>
+        <tr><th scope="row">WhatsApp-berichten</th><td>Niet langer dan nodig om de analyse af te spreken en je vragen te beantwoorden</td></tr>
+        <tr><th scope="row">Facturen</th><td>7 jaar, zoals de Nederlandse belastingregels voorschrijven</td></tr>
+      </table>
+
+      <h2>6. Een video of rapport openbaar gebruiken</h2>
+      <p>Ik publiceer je video of rapport nooit, bijvoorbeeld op Instagram of als voorbeeld op deze site, tenzij je me daar vooraf apart toestemming voor hebt gegeven. Die toestemming kun je altijd intrekken.</p>
+
+      <h2>7. Wie het nog meer ontvangt</h2>
+      <ul>
+        <li><strong>WhatsApp</strong> (Meta), als je me een bericht stuurt.</li>
+        <li><strong>WeTransfer</strong>, als je daarmee je video naar me stuurt.</li>
+        <li><strong>Een externe computervisiondienst</strong>, die me helpt de video te analyseren en het rapport te maken.</li>
+        <li><strong>Google</strong> (Google Analytics), alleen na je toestemming.</li>
+        <li><strong>Technische dienstverleners</strong>, die je IP-adres nodig hebben om je deze site te tonen.</li>
+      </ul>
+      <p>Sommige van deze bedrijven verwerken gegevens buiten de Europese Unie, bijvoorbeeld in de Verenigde Staten. In hun eigen privacybeleid staat hoe ze die beschermen. Ik verkoop je gegevens niet.</p>
+
+      <h2>8. Je rechten</h2>
+      <p>Je kunt me vragen je gegevens te laten zien, te verbeteren, te verwijderen, te beperken of over te dragen, en je kunt bezwaar maken tegen hoe ik ze gebruik. Neem contact op via WhatsApp of LinkedIn. Je kunt ook een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl/" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
     </div>
   </main>
 
