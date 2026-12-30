@@ -713,6 +713,12 @@ button { font: inherit; cursor: pointer; }
   color: var(--ink-soft);
   font-size: 15px;
 }
+.card-link {
+  margin-top: auto;
+  font-size: 15px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
 .card small {
   color: var(--ink-soft);
   font-size: 13px;
@@ -900,6 +906,7 @@ button { font: inherit; cursor: pointer; }
   border-radius: 24px;
   background: var(--card);
 }
+.service + .service { margin-top: 20px; }
 .service-text { padding: clamp(24px, 4vw, 48px); }
 .service-text h3 { font-size: clamp(26px, 3vw, 34px); }
 .service-text p {
@@ -1109,6 +1116,54 @@ button { font: inherit; cursor: pointer; }
 }
 @media (max-width: 760px) {
   .report { grid-template-columns: 1fr; }
+}
+
+
+/* Send your own video: price and button (uses the .report columns above) */
+.video-offer p { max-width: 34em; }
+.video-offer p:first-child { margin-top: 0; }
+.video-offer .btn { margin-top: 24px; }
+.video-offer .note { font-size: 15px; }
+
+/* Sample report: text on the left, the two pages on the right */
+.sample {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+.sample p {
+  max-width: 26em;
+  margin: 18px 0 28px;
+  color: var(--ink-soft);
+  font-size: 18px;
+}
+.sample-pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.sample-pages a {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 30px 60px -30px rgb(8 37 35 / 0.6);
+  transition: transform 0.2s;
+}
+.sample-pages a:hover { transform: translateY(-4px); }
+.sample-pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Round button for use on the light background */
+.btn.dark {
+  border-color: var(--pine-light);
+  background: var(--pine);
+}
+.btn.dark:hover { background: var(--pine-light); }
+@media (max-width: 760px) {
+  .sample { grid-template-columns: 1fr; }
 }
 
 

@@ -8,15 +8,16 @@ Plain HTML, CSS and JavaScript. No build step.
 | File | What it does |
 | --- | --- |
 | `index.html` | The home page, section by section |
-| `tennis-analysis.html` | Service page: book a Tennis × Data analysis session |
+| `tennis-analysis.html` | Service page: Tennis × Data session on court, and analysis of your own video |
 | `privacy.html` | Privacy policy (linked from the cookie banner) |
 | `CNAME` | Tells GitHub Pages to serve the site on jonathan-gan.com |
 | `robots.txt`, `sitemap.xml` | Help Google find and index the pages |
 | `assets/css/style.css` | Colours, fonts and layout |
+| `assets/js/settings.js` | **Prices of both tennis services and your WhatsApp number** |
 | `assets/js/translations.js` | **All texts, in English and Dutch.** Change or translate words here only |
 | `assets/js/i18n.js` | Language dropdown with flags, and puts the texts on the page |
 | `assets/img/flags/` | Flags for the language dropdown |
-| `assets/js/whatsapp.js` | WhatsApp buttons: set your number at the top (hidden until set) |
+| `assets/js/whatsapp.js` | WhatsApp and booking buttons (the number is in `settings.js`) |
 | `assets/js/consent.js` | Cookie banner and Google Analytics (G-KEDYZ91RNH, only after Accept) |
 | `assets/js/sections.js` | Skill bars and project cards: edit the lists at the top |
 | `assets/js/serve-chart.js` | Serve chart on a real tennis court |
@@ -25,6 +26,8 @@ Plain HTML, CSS and JavaScript. No build step.
 | `assets/js/rating-chart.js` | Reads the Excel file and draws the rating chart |
 | `assets/js/hero-3d.js` | 3D tennis ball scene (three.js) |
 | `assets/img/jonathan-nadal.jpg` | Portrait photo |
+| `assets/reports/sample-match-report.pdf` | Sample report on the service page |
+| `assets/img/sample-report-1.webp`, `-2.webp` | Pictures of its two pages |
 | `assets/img/og-image.jpg` | Preview image when the link is shared (LinkedIn, WhatsApp) |
 | `assets/img/favicon.svg` | Tab and Google results icon |
 
@@ -45,6 +48,11 @@ Elements in `index.html` point to a text with `data-i18n="key"`.
 
 Visitors with a Dutch browser get Dutch automatically; their own pick in the dropdown is remembered.
 A link with `?lang=nl` or `?lang=en` opens the page in that language.
+
+## Change a price
+
+1. Change it in `assets/js/settings.js`: `tennisDataPrice` (session on court) or `videoAnalysisPrice` (own video). The texts follow, in both languages.
+2. For the session on court, also change `"price"` near the top of `tennis-analysis.html`. Google reads that one.
 
 ## Run it locally
 
