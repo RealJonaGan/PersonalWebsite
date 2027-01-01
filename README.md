@@ -51,8 +51,8 @@ A link with `?lang=nl` or `?lang=en` opens the page in that language.
 
 ## Change a price
 
-1. Change it in `assets/js/settings.js`: `tennisDataPrice` (session on court) or `videoAnalysisPrice` (own video). The texts follow, in both languages.
-2. For the session on court, also change `"price"` near the top of `tennis-analysis.html`. Google reads that one.
+Change it in `assets/js/settings.js`: `tennisDataPrice` (session on court) or `videoAnalysisPrice` (own video). The texts follow, in both languages.
+Set a price to `0` to show no price at all. In `translations.js`, put the words around a price between `[` and `]`; that part is left out when the price is 0.
 
 ## Run it locally
 

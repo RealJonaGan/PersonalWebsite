@@ -10,10 +10,10 @@ window.SETTINGS = {
 
   // PRICES, in whole euros. A text in translations.js shows a price with its
   // name in curly brackets, for example {tennisDataPrice}.
+  // Set a price to 0 to show no price at all on the site.
 
   // Price of the Tennis × Data service: one hour on court, we play a set and
   // record it, and the player gets the analysis report.
-  // ALSO change "price" at the top of tennis-analysis.html: Google reads that one.
   tennisDataPrice: 0,
 
   // Price of the data analysis service: the player sends their own video and
