@@ -17,6 +17,8 @@
    Small rules:
      - {name} in a text is filled in by the code (a number, a year...).
      - {tennisDataPrice} and {videoAnalysisPrice} come from assets/js/settings.js.
+     - Put the words around a price between [ and ]. That part is left out while
+       the price is 0: "a session[, for €{tennisDataPrice}]."
      - Keys ending in "Html" may contain simple HTML such as <strong> or <a>.
      - A missing Dutch line falls back to the English one.
    ========================================================================== */
@@ -396,8 +398,8 @@ window.TRANSLATIONS = {
     nl: "Boek een tennisanalyse van een uur met Jonathan Gan. We spelen een set en nemen die op, en jij krijgt een volledige analyse van je spel.",
   },
   "analysis.price": {
-    en: "€{tennisDataPrice}",
-    nl: "€ {tennisDataPrice}",
+    en: "[€{tennisDataPrice}]",
+    nl: "[€ {tennisDataPrice}]",
   },
   "analysis.title": {
     en: "Train smarter, not harder",
@@ -408,8 +410,8 @@ window.TRANSLATIONS = {
     nl: "Boek een tennisanalyse met mij. We spelen een set en nemen die op, daarna analyseer ik je spel volledig, zodat jij je volgende doel vindt.",
   },
   "analysis.terms": {
-    en: "for a one-hour session, including court costs and your report",
-    nl: "voor een sessie van een uur, inclusief baankosten en je rapport",
+    en: "One-hour session, including court costs and your report",
+    nl: "Sessie van een uur, inclusief baankosten en je rapport",
   },
   "analysis.book": {
     en: "Book on WhatsApp",
@@ -420,8 +422,8 @@ window.TRANSLATIONS = {
     nl: "Zo werkt het",
   },
   "analysis.whatsappMessage": {
-    en: "Hi Jonathan, I would like to book a tennis analysis session (€{tennisDataPrice}).",
-    nl: "Hoi Jonathan, ik wil graag een tennisanalyse-sessie boeken (€ {tennisDataPrice}).",
+    en: "Hi Jonathan, I would like to book a tennis analysis session[ (€{tennisDataPrice})].",
+    nl: "Hoi Jonathan, ik wil graag een tennisanalyse-sessie boeken[ (€ {tennisDataPrice})].",
   },
   "analysis.how.title": {
     en: "From one set to your next target",
@@ -520,12 +522,12 @@ window.TRANSLATIONS = {
     nl: "Dan hoeven we niet eerst te spelen. Stuur me je eigen video, ik doe de data-analyse en jij ontvangt het analyserapport.",
   },
   "video.price": {
-    en: "€{videoAnalysisPrice}",
-    nl: "€ {videoAnalysisPrice}",
+    en: "[€{videoAnalysisPrice}]",
+    nl: "[€ {videoAnalysisPrice}]",
   },
   "video.terms": {
-    en: "for the analysis of your own video, including the report",
-    nl: "voor de analyse van je eigen video, inclusief het rapport",
+    en: "Analysis of your own video, including the report",
+    nl: "Analyse van je eigen video, inclusief het rapport",
   },
   "video.book": {
     en: "Send your video",
@@ -544,8 +546,8 @@ window.TRANSLATIONS = {
     nl: "Klaar voor je volgende doel?",
   },
   "analysis.book.text": {
-    en: "One hour on court, a recorded set and a full analysis in your report, for €{tennisDataPrice}, court costs included. Send me a message and we will pick a time.",
-    nl: "Een uur op de baan, een opgenomen set en een volledige analyse in je rapport, voor € {tennisDataPrice}, inclusief baankosten. Stuur me een bericht, dan prikken we een moment.",
+    en: "One hour on court, a recorded set and a full analysis in your report[, for €{tennisDataPrice}], court costs included. Send me a message and we will pick a time.",
+    nl: "Een uur op de baan, een opgenomen set en een volledige analyse in je rapport[, voor € {tennisDataPrice}], inclusief baankosten. Stuur me een bericht, dan prikken we een moment.",
   },
 
   // ---- Example rally on the tennis analysis page (assets/js/rally-replay.js) ----

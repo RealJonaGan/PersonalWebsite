@@ -17,8 +17,7 @@
 
      TEXT AND LANGUAGES: every text is in assets/js/translations.js under
      "analysis.*", in English and Dutch. The English below is only a fallback.
-     PRICES: change them in assets/js/settings.js. For the session on court,
-     also change "price" in the structured data below (that one is for Google).
+     PRICES: change them in assets/js/settings.js. A price of 0 is not shown.
      BOOKING: the buttons open WhatsApp with a booking message already typed
      ("analysis.whatsappMessage"). The number is in assets/js/settings.js.
      ========================================================================== -->
@@ -45,8 +44,7 @@
   <meta property="og:image:alt" content="Jonathan Gan with Rafael Nadal">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Structured data: tells Google this page is about a service with a price.
-       Keep "price" the same as tennisDataPrice in assets/js/settings.js. -->
+  <!-- Structured data: tells Google this page is about a service -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,8 +53,7 @@
     "serviceType": "Tennis match analysis",
     "url": "https://jonathan-gan.com/tennis-analysis.html",
     "description": "A one-hour session: we play a set and record it, followed by a full analysis of the player in a report.",
-    "provider": { "@type": "Person", "name": "Jonathan Gan", "url": "https://jonathan-gan.com/" },
-    "offers": { "@type": "Offer", "price": "149", "priceCurrency": "EUR" }
+    "provider": { "@type": "Person", "name": "Jonathan Gan", "url": "https://jonathan-gan.com/" }
   }
   </script>
 
@@ -106,7 +103,7 @@
             <a class="btn primary" href="#book" data-whatsapp="analysis.whatsappMessage" data-track="book-analysis" target="_blank" rel="noopener" data-i18n="analysis.book">Book on WhatsApp</a>
             <a class="btn" href="#how" data-i18n="analysis.howLink">How it works</a>
           </div>
-          <p class="analysis-terms"><b data-i18n="analysis.price"></b> <span data-i18n="analysis.terms">for a one-hour session, including court costs and your report</span></p>
+          <p class="analysis-terms"><b data-i18n="analysis.price"></b> <span data-i18n="analysis.terms">One-hour session, including court costs and your report</span></p>
         </div>
 
         <figure class="rally">
@@ -219,7 +216,7 @@
         </div>
         <div class="video-offer">
           <p data-i18n="video.text">Then we do not have to play first. Send me your own video, I do the data analysis and you receive the analysis report.</p>
-          <p class="analysis-terms"><b data-i18n="video.price"></b> <span data-i18n="video.terms">for the analysis of your own video, including the report</span></p>
+          <p class="analysis-terms"><b data-i18n="video.price"></b> <span data-i18n="video.terms">Analysis of your own video, including the report</span></p>
           <a class="btn primary" href="#video" data-whatsapp="video.whatsappMessage" data-track="book-video-analysis" target="_blank" rel="noopener" data-i18n="video.book">Send your video</a>
           <p class="note" data-i18n="video.note">Send me the video with WeTransfer: paste the link in WhatsApp, which opens with the button. Or give it to me in person with AirDrop.</p>
         </div>

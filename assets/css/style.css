@@ -934,6 +934,11 @@ button { font: inherit; cursor: pointer; }
   .service { grid-template-columns: 1fr; }
 }
 
+/* No price set (0 in settings.js): leave no gap where it would be */
+.service-price b:empty,
+.analysis-terms b:empty { display: none; }
+.service-price b:empty + span { margin-top: 0; }
+
 /* Service page, opening: text on the left, example rally on the right */
 .analysis-hero {
   background: radial-gradient(120% 90% at 75% 40%, var(--pine-light), var(--pine) 50%, var(--pine-deep));
