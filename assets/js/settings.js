@@ -14,11 +14,11 @@ window.SETTINGS = {
   // Price of the Tennis × Data service: one hour on court, we play a set and
   // record it, and the player gets the analysis report.
   // ALSO change "price" at the top of tennis-analysis.html: Google reads that one.
-  tennisDataPrice: 149,
+  tennisDataPrice: 0,
 
   // Price of the data analysis service: the player sends their own video and
   // gets the analysis report.
-  videoAnalysisPrice: 59,
+  videoAnalysisPrice: 0,
 
   // Your mobile number for the WhatsApp and booking buttons.
   // "0612345678" and "31612345678" both work. Leave it empty ("") to hide the

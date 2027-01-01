@@ -64,9 +64,8 @@
             A card without a link is still a placeholder and says so.
      ------------------------------------------------------------------------ */
   const PROJECTS = [
-    { key: "data",    icon: "chart", tools: ["SQL", "Power BI"] },
-    { key: "tennis",  icon: "ball",  tools: ["Python", "Video"], link: "tennis-analysis.html" },
-    { key: "digital", icon: "web",   tools: ["AI", "Claude", "Vibe coding"] },
+    { key: "data",    icon: "chart", tools: ["SQL", "Power BI","Database","GDPR"] },
+    { key: "tennis",  icon: "ball",  tools: ["Tennis","Python", "Video","ComputerVision"], link: "tennis-analysis.html" },
   ];
 
   const ICONS = {
