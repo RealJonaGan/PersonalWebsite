@@ -35,8 +35,8 @@ window.TRANSLATIONS = {
     nl: "Jonathan Gan – Data Product Owner, ondernemer & tennis",
   },
   "meta.description": {
-    en: "Jonathan Gan is a data product owner and entrepreneur in Amsterdam, working with Scrum, DevOps, CI/CD, AI and Claude. Competitive tennis player with a KNLTB singles rating of 6.2.",
-    nl: "Jonathan Gan is data product owner en ondernemer in Amsterdam en werkt met Scrum, DevOps, CI/CD, AI en Claude. Fanatiek tennisser met een KNLTB-speelsterkte van 6,2 in het enkelspel.",
+    en: "Jonathan Gan is a data product owner and entrepreneur in Amsterdam, working with Scrum, DevOps, CI/CD en AI. Competitive tennis player with currently a KNLTB singles rating of 6.2.",
+    nl: "Jonathan Gan is data product owner en ondernemer in Amsterdam en werkt met Scrum, DevOps, CI/CD, AI. Fanatiek tennisser met een huidige KNLTB-speelsterkte van 6,2 in het enkelspel.",
   },
 
   // ---- Header ----
@@ -121,8 +121,8 @@ window.TRANSLATIONS = {
     nl: "Analytisch brein, competitief hart",
   },
   "about.bio1Html": {
-    en: "<strong>Facts are non negotiable and we must face them honestly</strong> I work where data meets the digital world: building dashboards, finding the signal in messy numbers and turning it into something people act on. Off the screen you will find me on a tennis court, working on my serve and keeping score of everything. That is the evidence based approach and path to improvements!",
-    nl: "<strong>Feiten zijn niet onderhandelbaar en we moeten ze eerlijk onder ogen zien.</strong> Ik werk waar data en de digitale wereld samenkomen: dashboards bouwen, het signaal vinden in rommelige cijfers en daar iets van maken waar mensen mee aan de slag gaan. Buiten het scherm vind je me op de tennisbaan, werkend aan mijn service en met overal de score bij. Dat is de evidence-based aanpak en de weg naar verbetering!",
+    en: "<strong>Facts are non negotiable and we must face them honestly</strong> I work where data meets the digital world: building dashboards, finding the signal in messy numbers and turning it into something people can act on. Off the screen you will find me on a tennis court, working on my serve and keeping score of everything. I use modern technology to bring the knowledge of professionals to the field of amateurs. That is the evidence based approach and the path to faster improvements!",
+    nl: "<strong>Feiten zijn niet onderhandelbaar en we moeten ze eerlijk onder ogen zien.</strong> Ik werk waar data en de digitale wereld samenkomen: dashboards bouwen, het signaal vinden in rommelige cijfers en daar iets van maken waar mensen mee aan de slag gaan. Buiten het scherm vind je me op de tennisbaan, werkend aan mijn service of een ander onderdeel van mijn spel. Hierbij gebruik ik moderne technology om de kennis van professionele atleten toe te passen op amateurs niveau. Dat is de evidence-based aanpak en de weg naar sneller verbetering!",
   },
   "about.bio2": {
     en: "I like ideas that move quickly from a sketch to something real, and I like teams that are honest about what the numbers say.",
@@ -610,14 +610,6 @@ window.TRANSLATIONS = {
   "project.tennis.link": {
     en: "See the session and a sample report",
     nl: "Bekijk de sessie en een voorbeeldrapport",
-  },
-  "project.digital.title": {
-    en: "Digital or web project",
-    nl: "Digitaal of webproject",
-  },
-  "project.digital.text": {
-    en: "A site, campaign or tool you shipped, and what you learned.",
-    nl: "Een site, campagne of tool die je hebt opgeleverd, en wat je ervan leerde.",
   },
 
   // ---- Contact ----

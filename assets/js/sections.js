@@ -66,7 +66,6 @@
   const PROJECTS = [
     { key: "data",    icon: "chart", tools: ["SQL", "Power BI","Database","GDPR"] },
     { key: "tennis",  icon: "ball",  tools: ["Tennis","Python", "Video","ComputerVision"], link: "tennis-analysis.html" },
-    { key: "digital", icon: "web",   tools: ["AI", "HTML","Javascript","Git"] },
   ];
 
   const ICONS = {
